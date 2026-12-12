@@ -132,7 +132,7 @@ scale = Vector2(1, 1e-05)
 texture = ExtResource("5_0g5d2")
 vframes = 10
 
-[node name="Hand3Flipped" type="Sprite2D" parent="." unique_id=287639811]
+[node name="Hand3Flipped" type="Sprite2D" parent="." unique_id=444259919]
 visible = false
 position = Vector2(290, 150)
 rotation = -0.7853982

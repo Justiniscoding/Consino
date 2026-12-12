@@ -305,17 +305,17 @@ func calculate_win() -> void:
 
 		get_node("Hand" + str(hand_index)).frame = best_hand
 
-	for hand in hands:
-		for card in hand:
+	for i in hands.size():
+		for card in hands[i]:
+			if card in overall_best_five:
+				get_node("Hand" + str(i + 1)).set_instance_shader_parameter("enabled", false)
 			if card.face_down:
 				await get_tree().create_timer(0.15).timeout
 				card.flip()
 	
 	for i in range(1, 4):
-		get_node("Hand" + str(i)).show()
-
-		get_node("Hand" + str(i) + "Flipped").show()
 		get_node("Hand" + str(i) + "Flipped").modulate.a = 0.0
+		get_node("Hand" + str(i) + "Flipped").show()
 
 
 		await Global.quick_tween(get_node("Hand" + str(i) + "Flipped"), "modulate:a", 1.0, 0.1).finished
@@ -324,6 +324,8 @@ func calculate_win() -> void:
 		var tween = get_tree().create_tween()
 
 		tween.tween_property(get_node("Hand" + str(i) + "Flipped"), "scale:y", 0.0, 0.15)
+		tween.tween_property(get_node("Hand" + str(i) + "Flipped"), "visible", false, 0.0)
+		tween.tween_property(get_node("Hand" + str(i)), "visible", true, 0.0)
 		tween.tween_property(get_node("Hand" + str(i)), "scale:y", 1.0, 0.15)
 
 		tween.play()
@@ -384,25 +386,26 @@ func reset_game() -> void:
 	$Bet.change_button($Bet.ButtonType.BET)
 
 	for i in range(1, 4):
-		# get_node("Hand" + str(i)).hide()
-		# get_node("Hand" + str(i) + "Flipped").hide()
-		# get_node("Hand" + str(i)).scale.y = 0.0
-		# get_node("Hand" + str(i) + "Flipped").scale.y = 0.0
-		await get_tree().create_timer(0.2).timeout
+		get_node("Hand" + str(i)).show()
 
 		var tween = get_tree().create_tween()
 
-		tween.tween_property(get_node("Hand" + str(i) + "Flipped"), "scale:y", 1.0, 0.15)
 		tween.tween_property(get_node("Hand" + str(i)), "scale:y", 0.0, 0.15)
+		tween.tween_property(get_node("Hand" + str(i)), "visible", false, 0.0)
+		tween.tween_property(get_node("Hand" + str(i) + "Flipped"), "visible", true, 0.0)
+		tween.tween_property(get_node("Hand" + str(i) + "Flipped"), "scale:y", 1.0, 0.15)
 
 		tween.play()
 
 		await tween.finished
 
-		await Global.quick_tween(get_node("Hand" + str(i)), "modulate:a", 0.0, 0.1).finished
+		await get_tree().create_timer(0.1).timeout
+
+		await Global.quick_tween(get_node("Hand" + str(i) + "Flipped"), "modulate:a", 0.0, 0.1).finished
 
 		get_node("Hand" + str(i) + "Flipped").hide()
 		get_node("Hand" + str(i)).hide()
+		get_node("Hand" + str(i)).set_instance_shader_parameter("enabled",  true)
 
 	await get_tree().create_timer(3.0).timeout
 
@@ -592,7 +595,7 @@ func _ready() -> void:
 			cpu_actions())
 	
 	$Call.was_pressed.connect(func ():
-		if max_bet > Global.money:
+		if (max_bet - in_for[1]) > Global.money:
 			$Call.shake()
 		else:
 			did_action = true
