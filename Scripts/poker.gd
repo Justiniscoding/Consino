@@ -71,7 +71,9 @@ func deal() -> void:
 		card.z_index = i + 1
 
 func flop() -> void:
-	await move_from_deck(discard_position, 0).move_finished
+	var discard = move_from_deck(discard_position, 0)
+	await discard.move_finished
+	discard.hide()
 
 	for i in 3:
 		var card = move_from_deck(Vector2(80, 66) + Vector2(i * 40, 0), 0)
@@ -85,7 +87,9 @@ func flop() -> void:
 		await card.flip()
 
 func turn() -> void:
-	await move_from_deck(discard_position, 0).move_finished
+	var discard = move_from_deck(discard_position, 0)
+	await discard.move_finished
+	discard.hide()
 
 	var card = move_from_deck(Vector2(200, 66), 0)
 	board.push_back(card)
@@ -95,7 +99,9 @@ func turn() -> void:
 	card.flip()
 
 func river() -> void:
-	await move_from_deck(discard_position, 0).move_finished
+	var discard = move_from_deck(discard_position, 0)
+	await discard.move_finished
+	discard.hide()
 
 	var card = move_from_deck(Vector2(240, 66), 0)
 	board.push_back(card)
@@ -337,10 +343,10 @@ func calculate_win() -> void:
 	
 	await get_tree().create_timer(0.5).timeout
 
-	print("THE WINNING HAND")
-	print(overall_best_hand)
-	print(overall_hand_high_card)
-	print(overall_other_high_card)
+	# print("THE WINNING HAND")
+	# print(overall_best_hand)
+	# print(overall_hand_high_card)
+	# print(overall_other_high_card)
 
 	for card in cards:
 		if not card in deck and not card in overall_best_five and not card.grayscale:
@@ -355,6 +361,7 @@ func calculate_win() -> void:
 
 func return_home() -> void:
 	for card in cards:
+		card.show()
 		card.z_index = 1
 		if card.grayscale:
 			card.toggle_grayscale()
@@ -620,4 +627,3 @@ func _ready() -> void:
 		hands[1][1].toggle_grayscale()
 		while not game_over:
 			await show_next_cards())
-
