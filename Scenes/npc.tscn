@@ -427,11 +427,13 @@ sprite_frames = SubResource("SpriteFrames_4042a")
 animation = &"WALKDOWN3"
 
 [node name="Chasing" type="Area2D" parent="." unique_id=2005423495]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chasing" unique_id=1484469449]
 shape = SubResource("CircleShape2D_xxsvc")
 
 [node name="Detection" type="Area2D" parent="." unique_id=13161615]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=47007891]
 shape = SubResource("CircleShape2D_h1ryf")

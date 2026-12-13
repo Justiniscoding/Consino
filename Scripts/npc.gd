@@ -117,7 +117,7 @@ func _physics_process(_delta: float) -> void:
 	if is_security:
 		if $Chasing.has_overlapping_bodies():
 			for body in $Chasing.get_overlapping_bodies():
-				if body.name == "Player" and is_chasing:
+				if body.name == "Player" and (is_chasing or Global.heat != 0):
 					navAgent.target_position = body.position
 					saw_player = true
 					isWaiting = false
@@ -134,6 +134,10 @@ func _physics_process(_delta: float) -> void:
 					saw_player = true
 
 					if cheating_timer > 1.0:
+						if Global.heat == 10:
+							Global.increase_heat(1)
+						else:
+							Global.increase_heat(randi_range(1, 3))
 						Global.close_game.emit()
 						navAgent.target_position = body.position
 						is_chasing = true

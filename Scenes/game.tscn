@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://pajxdpp345i1" path="res://Scenes/dialog.tscn" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://b06ajiiaxrkr4" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://b4u374e004rv2" path="res://Scripts/game.gd" id="1_v158k"]
-[ext_resource type="Texture2D" uid="uid://dhbmyhu8s87pj" path="res://Art/Casino.png" id="2_1phco"]
+[ext_resource type="Texture2D" uid="uid://deupgptbkr1tt" path="res://Art/Casino.png" id="2_1phco"]
 [ext_resource type="Texture2D" uid="uid://dkqqdyans6gj6" path="res://Art/UI With Text Box.png" id="2_ldgsr"]
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://daruskduw41vu" path="res://Art/UI lvl 11.png" id="4_1phco"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ramudv84eysk" path="res://Scenes/higher_or_lower.tscn" id="8_v158k"]
 [ext_resource type="PackedScene" uid="uid://c35u3cw7f405l" path="res://Scenes/poker.tscn" id="12_rku1e"]
 [ext_resource type="PackedScene" uid="uid://2dcyfbjwj4nh" path="res://Scenes/black_jack.tscn" id="13_rfjv2"]
+[ext_resource type="AudioStream" uid="uid://bxa0u57kndp8k" path="res://Music/Heat.wav" id="15_nb51f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
 atlas = ExtResource("4_1phco")
@@ -832,3 +833,6 @@ position = Vector2(0, -5)
 navigation_polygon = SubResource("NavigationPolygon_4042a")
 
 [node name="Waypoints2" type="Node2D" parent="." unique_id=585687135]
+
+[node name="HeatSong" type="AudioStreamPlayer2D" parent="." unique_id=1918627913]
+stream = ExtResource("15_nb51f")
