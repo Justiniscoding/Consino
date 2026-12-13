@@ -253,5 +253,4 @@ vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1454924916]
 stream = SubResource("AudioStreamWAV_rfjv2")
-pitch_scale = 1.1
 autoplay = true

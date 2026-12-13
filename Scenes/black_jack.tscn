@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dmk0y0k1m2fr7" path="res://Scenes/card.tscn" id="3_nu2ws"]
 [ext_resource type="PackedScene" uid="uid://dba2nhqv0whlg" path="res://Scenes/action_button.tscn" id="5_55y61"]
 [ext_resource type="FontFile" uid="uid://70oqr2ytd3dr" path="res://Art/main font.png" id="6_hxsds"]
+[ext_resource type="Texture2D" uid="uid://duebtsn8ch7u4" path="res://Art/Cheat Bar.png" id="7_c3mrl"]
 [ext_resource type="Shader" uid="uid://dlgv0uolcppid" path="res://Scenes/black_jack.gdshader" id="7_hdq7i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hxsds"]
@@ -150,6 +151,41 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfsmm"]
+atlas = ExtResource("7_c3mrl")
+region = Rect2(0, 0, 128, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8vehc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfsmm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iu78r"]
+atlas = ExtResource("7_c3mrl")
+region = Rect2(0, 32, 128, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3lsfu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iu78r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
 [sub_resource type="InputEventKey" id="InputEventKey_hxsds"]
 device = -1
 keycode = 32
@@ -264,66 +300,14 @@ top_level = true
 
 [node name="Area2D2" type="Area2D" parent="Node2D" unique_id=2035048089]
 
-[node name="ColorRect" type="ColorRect" parent="Node2D/Area2D2" unique_id=2127870689]
-offset_left = 128.0
-offset_top = 89.0
-offset_right = 187.0
-offset_bottom = 103.0
-color = Color(0, 0, 0, 1)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D/Area2D2" unique_id=576183432]
+position = Vector2(158, 96)
+sprite_frames = SubResource("SpriteFrames_8vehc")
 
-[node name="ColorRect2" type="ColorRect" parent="Node2D/Area2D2" unique_id=1509958315]
-offset_left = 130.0
-offset_top = 91.0
-offset_right = 142.0
-offset_bottom = 101.0
-
-[node name="ColorRect3" type="ColorRect" parent="Node2D/Area2D2" unique_id=1787161564]
-offset_left = 130.0
-offset_top = 91.0
-offset_right = 142.0
-offset_bottom = 101.0
-
-[node name="ColorRect4" type="ColorRect" parent="Node2D/Area2D2" unique_id=704166673]
-offset_left = 130.0
-offset_top = 91.0
-offset_right = 149.0
-offset_bottom = 101.0
-color = Color(1, 0, 0, 1)
-
-[node name="ColorRect8" type="ColorRect" parent="Node2D/Area2D2" unique_id=1474540870]
-offset_left = 166.0
-offset_top = 91.0
-offset_right = 185.0
-offset_bottom = 101.0
-color = Color(1, 0, 0, 1)
-
-[node name="ColorRect5" type="ColorRect" parent="Node2D/Area2D2" unique_id=141232006]
-offset_left = 156.0
-offset_top = 91.0
-offset_right = 160.0
-offset_bottom = 101.0
-color = Color(0, 1, 0, 1)
-
-[node name="ColorRect6" type="ColorRect" parent="Node2D/Area2D2" unique_id=864586298]
-offset_left = 149.0
-offset_top = 91.0
-offset_right = 156.0
-offset_bottom = 101.0
-color = Color(1, 1, 0, 1)
-
-[node name="ColorRect7" type="ColorRect" parent="Node2D/Area2D2" unique_id=1387964119]
-offset_left = 160.0
-offset_top = 91.0
-offset_right = 167.0
-offset_bottom = 101.0
-color = Color(1, 1, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=1655674925]
-offset_left = 166.0
-offset_top = 92.0
-offset_right = 168.0
-offset_bottom = 100.0
-color = Color(0, 0, 0, 1)
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Node2D/Area2D2" unique_id=1522379953]
+z_index = 4096
+position = Vector2(177, 96)
+sprite_frames = SubResource("SpriteFrames_3lsfu")
 
 [node name="Button" type="Button" parent="." unique_id=872998549]
 offset_left = -30.0
@@ -351,6 +335,8 @@ material = SubResource("ShaderMaterial_4042a")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -370,6 +356,7 @@ autowrap_mode = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1644534739]
 stream = SubResource("AudioStreamWAV_hdq7i")
+pitch_scale = 1.5
 
 [node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=914518303]
 stream = SubResource("AudioStreamMP3_hdq7i")
