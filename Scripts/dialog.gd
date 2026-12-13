@@ -2,7 +2,7 @@ extends CanvasLayer
 
 const TEXT_DELAY = 35 / 1000.0
 
-var dialog_array: Array[String] = []
+var dialog_array = []
 
 var text_timer = 0
 var line_index = 0 
@@ -14,7 +14,7 @@ var tween: Tween
 func _ready() -> void:
 	set_process(false)
 
-func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
+func load_dialog(dialog, image: CompressedTexture2D) -> void:
 	if showing_text == true or is_processing() or visible:
 		return
 
