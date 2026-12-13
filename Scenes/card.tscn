@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://dmk0y0k1m2fr7"]
 
 [ext_resource type="Texture2D" uid="uid://bvt72pvqefmx1" path="res://Art/playingcards.png" id="1_0qqmn"]
+[ext_resource type="Shader" uid="uid://4aek8kljorth" path="res://Scenes/card.gdshader" id="1_brehn"]
 [ext_resource type="Script" uid="uid://c6koew47vrpf" path="res://Scripts/card.gd" id="2_wf8id"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wf8id"]
 load_path = "res://.godot/imported/playingcards.png-84636c5ee56a0e4e908b0ac5fe2e0533.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eumee"]
+shader = ExtResource("1_brehn")
 
 [node name="Card" type="Node2D" unique_id=508561028]
 script = ExtResource("2_wf8id")
@@ -16,6 +20,7 @@ vframes = 4
 frame = 13
 
 [node name="Face" type="Sprite2D" parent="." unique_id=1198898604]
+material = SubResource("ShaderMaterial_eumee")
 texture = ExtResource("1_0qqmn")
 hframes = 14
 vframes = 4

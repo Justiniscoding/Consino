@@ -1,14 +1,26 @@
 [gd_scene format=3 uid="uid://c35u3cw7f405l"]
 
+[ext_resource type="Shader" uid="uid://4aek8kljorth" path="res://Scenes/card.gdshader" id="1_0g5d2"]
 [ext_resource type="Script" uid="uid://cejrae6lv2wwd" path="res://Scripts/poker.gd" id="1_3xkfc"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="1_m0840"]
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_qmpik"]
 [ext_resource type="PackedScene" uid="uid://dba2nhqv0whlg" path="res://Scenes/action_button.tscn" id="4_ktyqh"]
+[ext_resource type="Texture2D" uid="uid://16f7d6acnpuy" path="res://Art/pokerhands.png" id="5_0g5d2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7c2xb"]
+shader = ExtResource("1_0g5d2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_47eam"]
+shader = ExtResource("1_0g5d2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ca1rx"]
+shader = ExtResource("1_0g5d2")
 
 [node name="Poker" type="Node2D" unique_id=41599333]
 script = ExtResource("1_3xkfc")
 
 [node name="Table" type="Sprite2D" parent="." unique_id=516288380]
+use_parent_material = true
 texture = ExtResource("1_m0840")
 centered = false
 vframes = 3
@@ -19,7 +31,7 @@ centered = false
 vframes = 3
 frame = 1
 
-[node name="Pool" type="Label" parent="." unique_id=1522341951]
+[node name="Pot" type="Label" parent="." unique_id=1522341951]
 modulate = Color(1, 1, 1, 0.98039216)
 offset_left = 239.0
 offset_top = 39.0
@@ -31,20 +43,109 @@ horizontal_alignment = 2
 
 [node name="Bet" parent="." unique_id=354450235 instance=ExtResource("4_ktyqh")]
 offset_left = 108.0
-offset_top = 112.0
+offset_top = 113.0
 offset_right = 140.0
-offset_bottom = 128.0
+offset_bottom = 129.0
 
 [node name="Call" parent="." unique_id=882527666 instance=ExtResource("4_ktyqh")]
 offset_left = 108.0
-offset_top = 128.0
+offset_top = 129.0
 offset_right = 140.0
-offset_bottom = 144.0
+offset_bottom = 145.0
 type = 4
 
 [node name="Check" parent="." unique_id=1120899905 instance=ExtResource("4_ktyqh")]
 offset_left = 108.0
-offset_top = 128.0
+offset_top = 129.0
 offset_right = 140.0
-offset_bottom = 144.0
+offset_bottom = 145.0
 type = 0
+
+[node name="Fold" parent="." unique_id=513012567 instance=ExtResource("4_ktyqh")]
+offset_left = 108.0
+offset_top = 145.0
+offset_right = 140.0
+offset_bottom = 161.0
+type = 1
+
+[node name="In1" type="Label" parent="." unique_id=1964786130]
+modulate = Color(1, 1, 1, 0.98039216)
+offset_left = 78.0
+offset_top = 146.0
+offset_right = 143.0
+offset_bottom = 169.0
+theme_override_fonts/font = ExtResource("3_qmpik")
+theme_override_font_sizes/font_size = 10
+text = "$0"
+
+[node name="In2" type="Label" parent="." unique_id=2071685462]
+modulate = Color(1, 1, 1, 0.98039216)
+offset_left = 190.0
+offset_top = 146.0
+offset_right = 255.0
+offset_bottom = 169.0
+theme_override_fonts/font = ExtResource("3_qmpik")
+theme_override_font_sizes/font_size = 10
+text = "$0"
+
+[node name="In3" type="Label" parent="." unique_id=481922436]
+modulate = Color(1, 1, 1, 0.98039216)
+offset_left = 266.0
+offset_top = 93.0
+offset_right = 331.0
+offset_bottom = 116.0
+theme_override_fonts/font = ExtResource("3_qmpik")
+theme_override_font_sizes/font_size = 10
+text = "$0"
+
+[node name="Hand1Flipped" type="Sprite2D" parent="." unique_id=453716885]
+visible = false
+position = Vector2(34, 152)
+rotation = 0.7853982
+texture = ExtResource("5_0g5d2")
+vframes = 10
+frame = 9
+
+[node name="Hand1" type="Sprite2D" parent="." unique_id=1768239978]
+visible = false
+material = SubResource("ShaderMaterial_7c2xb")
+instance_shader_parameters/enabled = true
+position = Vector2(34, 152)
+rotation = 0.7853982
+scale = Vector2(1, 1e-05)
+texture = ExtResource("5_0g5d2")
+vframes = 10
+
+[node name="Hand2Flipped" type="Sprite2D" parent="." unique_id=1725067547]
+visible = false
+position = Vector2(166, 168)
+texture = ExtResource("5_0g5d2")
+vframes = 10
+frame = 9
+
+[node name="Hand2" type="Sprite2D" parent="." unique_id=1210161770]
+visible = false
+material = SubResource("ShaderMaterial_47eam")
+instance_shader_parameters/enabled = true
+position = Vector2(166, 168)
+scale = Vector2(1, 1e-05)
+texture = ExtResource("5_0g5d2")
+vframes = 10
+
+[node name="Hand3Flipped" type="Sprite2D" parent="." unique_id=444259919]
+visible = false
+position = Vector2(290, 150)
+rotation = -0.7853982
+texture = ExtResource("5_0g5d2")
+vframes = 10
+frame = 9
+
+[node name="Hand3" type="Sprite2D" parent="." unique_id=2105371251]
+visible = false
+material = SubResource("ShaderMaterial_ca1rx")
+instance_shader_parameters/enabled = true
+position = Vector2(290, 150)
+rotation = -0.7853982
+scale = Vector2(1, 1e-05)
+texture = ExtResource("5_0g5d2")
+vframes = 10

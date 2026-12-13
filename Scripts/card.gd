@@ -17,6 +17,7 @@ signal move_finished
 
 var target_position: Vector2
 var target_rotation: float
+var grayscale := false
 
 func flip() -> void:
 	face_down = !face_down
@@ -36,6 +37,11 @@ func flip() -> void:
 	await tween.finished
 
 	to_hide.hide()
+
+func toggle_grayscale() -> void:
+	grayscale = not grayscale
+
+	$Face.set_instance_shader_parameter("enabled", grayscale)
 
 func _ready() -> void:
 	$Face.frame = suit * 14 + card_number - 1
