@@ -40,10 +40,12 @@ func _process(_delta: float) -> void:
 		$AudioStreamPlayer2D.stream_paused = true
 	
 	if Global.money >= 10000:
-		await DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))
+		$Win.play()
+		DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
 		queue_free()
 	elif Global.money <= 0 and Global.can_interact:
+		$Lose.play()
 		DialogManager.load_dialog(["Ohh what am I doing", "I am cheating and I still lose to this casino", "I should pack my bags and get a job."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
 		queue_free()

@@ -139,6 +139,7 @@ func _physics_process(_delta: float) -> void:
 					is_chasing = true
 					
 					if position - body.position < Vector2(1, 1):
+						$Lose.play()
 						get_tree().quit()
 				
 				

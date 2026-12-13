@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://2dcyfbjwj4nh" path="res://Scenes/black_jack.tscn" id="13_rfjv2"]
 [ext_resource type="AudioStream" uid="uid://bxa0u57kndp8k" path="res://Music/Heat.wav" id="15_nb51f"]
 [ext_resource type="Texture2D" uid="uid://c4xp0sa2dqpnu" path="res://Art/Con-sino start scene.png" id="16_nnt18"]
+[ext_resource type="AudioStream" uid="uid://o22aidf8cl3r" path="res://Music/LOSE.mp3" id="17_85qyi"]
+[ext_resource type="AudioStream" uid="uid://cfr02veilnje4" path="res://Music/WIN.mp3" id="18_iivbl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
 atlas = ExtResource("4_1phco")
@@ -878,3 +880,9 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_ewbju")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_85qyi")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_iivbl")
 metadata/_edit_use_anchors_ = true
+
+[node name="Lose" type="AudioStreamPlayer2D" parent="." unique_id=184865712]
+stream = ExtResource("17_85qyi")
+
+[node name="Win" type="AudioStreamPlayer2D" parent="." unique_id=301403230]
+stream = ExtResource("18_iivbl")

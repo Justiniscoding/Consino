@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cv04xexk0yc42" path="res://Scripts/npc.gd" id="1_xxsvc"]
 [ext_resource type="Texture2D" uid="uid://dkkvimsdtx700" path="res://Art/CHAR SPRITES-sheet.png" id="2_xxsvc"]
+[ext_resource type="AudioStream" uid="uid://o22aidf8cl3r" path="res://Music/LOSE.mp3" id="3_g6unj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g6unj"]
 radius = 21.023796
@@ -437,6 +438,9 @@ visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=47007891]
 shape = SubResource("CircleShape2D_h1ryf")
+
+[node name="Lose" type="AudioStreamPlayer2D" parent="." unique_id=1016210621]
+stream = ExtResource("3_g6unj")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="body_exited"]

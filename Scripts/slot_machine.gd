@@ -74,7 +74,10 @@ func calculate_win() -> void:
 		shake_tween.tween_property(self, "position:x", 0.0, 0.05)
 
 		shake_tween.play()
+		$SlotWin2.play()
 
+	if multiplier != 0:
+		$SlotWin.play()
 	Global.change_money(10 * multiplier)
 
 func pull() -> void:
