@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyia1oeraobg8" path="res://Scripts/dice.gd" id="1_7cx2c"]
 [ext_resource type="Texture2D" uid="uid://c6vg1i57tt67o" path="res://Art/diefaces.png" id="1_oq2hn"]
+[ext_resource type="AudioStream" uid="uid://bs8js1ov66ips" path="res://Music/DICE ROLL.mp3" id="3_3jar1"]
 
 [node name="Dice" type="Node2D" unique_id=1042613212]
 script = ExtResource("1_7cx2c")
@@ -45,3 +46,6 @@ texture = ExtResource("1_oq2hn")
 hframes = 2
 vframes = 6
 frame = 10
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1782219539]
+stream = ExtResource("3_3jar1")

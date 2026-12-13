@@ -56,6 +56,7 @@ func _process(delta: float) -> void:
 
 
 func start_roll() -> void:
+	$AudioStreamPlayer2D.play()
 	stopped = false
 	time = 0
 	spin_timer = 0
