@@ -455,6 +455,7 @@ func getCountOfCardsOnTable() -> int:
 
 
 func _on_cheat_pressed() -> void:
+	Global.cheating = true
 	setGlow(0.345)
 	cheatOn = true
 	Global.playingMainMusic = false

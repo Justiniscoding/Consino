@@ -15,7 +15,7 @@ func _ready() -> void:
 			$UI/AnimatedSprite2D.play("loop"))
 		
 	await get_tree().create_timer(2.0).timeout
-	Global.increase_heat(11)
+	# Global.increase_heat(11)
 
 func _process(_delta: float) -> void:
 	if Global.playingMainMusic and $AudioStreamPlayer2D.playing == false:

@@ -25,6 +25,7 @@ func _ready() -> void:
 	$Cheat.was_pressed.connect(func ():
 		setGlow(0.2)
 		$Cheat.hide()
+		Global.cheating = true
 		cheating = true
 		Global.quick_tween($AudioStreamPlayer2D, "pitch_scale", 0.5, 1.5)
 		Engine.time_scale = 0.5)

@@ -14,6 +14,8 @@ func _ready() -> void:
 
 	ui_node = get_tree().current_scene.get_node("Machine UI")
 
+	Global.close_game.connect(exited)
+
 func interaction() -> void:
 	if ui_node.has_node(str(name)):
 		scene = ui_node.get_node(str(name))
@@ -47,6 +49,8 @@ func exited() -> void:
 		machine_tween.kill()
 	
 	machine_tween = get_tree().create_tween()
+
+	Global.cheating = false
 
 	machine_tween.tween_property(get_tree().current_scene.get_node("UI/Top Bar"), "position:y", 0, 0.4)
 	# machine_tween.parallel().tween_property(scene, "position:y", 320.0, 0.4)

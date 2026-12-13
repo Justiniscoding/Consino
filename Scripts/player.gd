@@ -4,6 +4,8 @@ const speed = 75
 const acceleration = 0.2
 const decelleration = 0.3
 
+var is_cheating = false
+
 func _physics_process(_delta: float) -> void:
 	# if DialogManager.showing_dialog:
 	# 	return

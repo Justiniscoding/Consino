@@ -2,12 +2,15 @@ extends Node2D
 
 signal interaction_ended
 signal money_changed
+signal close_game
 
 var can_interact = true
 
 var money = 500
 var possibleMarkers
 var playingMainMusic = true
+
+var cheating = false
 
 var heat = 0
 
