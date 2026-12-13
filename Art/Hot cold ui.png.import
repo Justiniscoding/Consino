@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx6e2rx32ocpq"
-path="res://.godot/imported/CHAR SPRITES1-sheet.png-717a3a57a57f722997141dce45197f80.ctex"
+uid="uid://cekjsoq1nabrc"
+path="res://.godot/imported/Hot cold ui.png-d640c08bdf60040e6d2192ae3c30c645.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/CHAR SPRITES1-sheet.png"
-dest_files=["res://.godot/imported/CHAR SPRITES1-sheet.png-717a3a57a57f722997141dce45197f80.ctex"]
+source_file="res://Art/Hot cold ui.png"
+dest_files=["res://.godot/imported/Hot cold ui.png-d640c08bdf60040e6d2192ae3c30c645.ctex"]
 
 [params]
 

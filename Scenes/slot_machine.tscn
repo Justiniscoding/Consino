@@ -2,7 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dyq4mbusoyqx2" path="res://Scripts/slot_machine.gd" id="1_0ucjj"]
 [ext_resource type="PackedScene" uid="uid://cyjr2n4p8mjl" path="res://Scenes/slot_icons.tscn" id="1_03c2u"]
+[ext_resource type="Shader" uid="uid://dlgv0uolcppid" path="res://Scenes/black_jack.gdshader" id="2_ab6dg"]
 [ext_resource type="Texture2D" uid="uid://dbolghokrby0i" path="res://Art/Slot Machine Close Up.png" id="3_s1yih"]
+[ext_resource type="PackedScene" uid="uid://dba2nhqv0whlg" path="res://Scenes/action_button.tscn" id="4_2rg1w"]
+[ext_resource type="AudioStream" uid="uid://bknxw13vtem7a" path="res://Music/Slot_Machines.wav" id="6_33385"]
+[ext_resource type="Texture2D" uid="uid://haykd7ttgkml" path="res://Art/stop button.png" id="7_pyjcy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33385"]
+shader = ExtResource("2_ab6dg")
+shader_parameter/glow_color = Vector4(1, 0, 0, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/size = 0.6
+shader_parameter/pulse_speed = 3.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s1yih"]
 atlas = ExtResource("3_s1yih")
@@ -76,6 +87,20 @@ animations = [{
 [node name="Slot Machine" type="Node2D" unique_id=485134039]
 script = ExtResource("1_0ucjj")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=118091958]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=203155906]
+material = SubResource("ShaderMaterial_33385")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1713546911]
 sprite_frames = SubResource("SpriteFrames_xs5hf")
 animation = &"pull_down"
@@ -114,3 +139,23 @@ offset_top = 37.0
 offset_right = 316.0
 offset_bottom = 129.0
 mouse_default_cursor_shape = 2
+
+[node name="Cheat" parent="." unique_id=354450235 instance=ExtResource("4_2rg1w")]
+offset_left = 247.0
+offset_top = 120.0
+offset_right = 279.0
+offset_bottom = 136.0
+type = 7
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=704073172]
+stream = ExtResource("6_33385")
+autoplay = true
+
+[node name="Stop" type="TextureButton" parent="." unique_id=1698629769]
+visible = false
+offset_left = 96.0
+offset_top = 117.0
+offset_right = 128.0
+offset_bottom = 133.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_pyjcy")

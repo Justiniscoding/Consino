@@ -18,6 +18,7 @@ var cheatMeterTotal = 0
 var cheatMeterTimes = 0
 
 var cheatOn = false
+var yourTurnCheatDone = false
 
 var machine
 var discard: Array
@@ -78,12 +79,12 @@ func _ready() -> void:
 	$Bet.bet.connect(on_bet)
 	
 func updateDeckStatus() -> void:
-	if count < 1:
-		$Label3.text = "DECKS COLD, STAY ALIVE"
+	if count < -1:
+		$Node2D2/AnimatedSprite2D6.frame = 2
 	elif count > 1:		
-		$Label3.text = "DECKS HOT, GO BIG"
+		$Node2D2/AnimatedSprite2D6.frame = 0
 	else:
-		$Label3.text = "DECKS NEUTRAL, ITS ON YOU"
+		$Node2D2/AnimatedSprite2D6.frame = 1
 
 func _physics_process(delta: float) -> void:
 	if !gameIsOver:
@@ -141,6 +142,22 @@ func _physics_process(delta: float) -> void:
 						currentTurn += 1
 						gameIsOver = true
 		else:
+			if cheatOn and not yourTurnCheatDone:
+				yourTurnCheatDone = true
+				#set_physics_process(false)
+				Engine.time_scale = 0.3
+				var result = await cheat(true)
+				if result == 2 and player3Hand[0].face_down:
+					player3Hand[0].flip()
+					$Node2D2/Label4.show()
+					$Node2D2/Label4.text = "DEALER SNEAK PEAK"
+					await get_tree().create_timer(1).timeout
+					player3Hand[0].flip()
+					$Node2D2/Label4.hide()
+				#hitPressed = false
+				#standPressed = false
+				#set_physics_process(true)
+				return
 			$AnimatedSprite2D3.visible = true
 			$AnimatedSprite2D4.visible = true
 			$Hit.visible = true
@@ -298,38 +315,20 @@ func on_bet(amount) -> void:
 		set_physics_process(true)
 	
 func return_home() -> void:
-	var reShuffle = false
-	if deck.size() <= 13:
-		reShuffle = true
+	var reShuffle = deck.size() <= 13
 	for card in cards:
-		if not card.position.is_equal_approx(Vector2(122, 76)) and not card.position.is_equal_approx(Vector2(405, 74)):
-			card.move_to(Vector2(405, 74), 0)
-
-			if not card.face_down:
-				card.flip()
-
-			if reShuffle:
-				deck.push_back(card)
-				card.move_to(Vector2(122, 76), 0)
-			else:
-				discard.push_back(card)
-			
+		if card in deck or card in discard:
+			continue
+		if not card.face_down:
+			card.flip()
+		card.move_to(Vector2(405, 74), 0)
+		discard.push_back(card)
 	if reShuffle:
 		count = 0
 		for card in discard:
-			if not card.position.is_equal_approx(Vector2(122, 76)):
-				card.move_to(Vector2(122, 76), 0)
-
-				if not card.face_down:
-					card.flip()
-				
-				deck.push_back(card)
-				deck = []
-				initDeck()
-	
-
-			
-	
+			card.move_to(Vector2(122, 76), 0)
+		deck = cards.duplicate()
+		discard.clear()
 
 func reset_game() -> void:
 	$Bet.get_node("Bet Menu/LineEdit").text = ""
@@ -357,6 +356,7 @@ func reset_game() -> void:
 	numOf11s = 0
 	hitPressed = false
 	standPressed = false
+	yourTurnCheatDone = false
 	
 	return_home()
 
@@ -368,7 +368,9 @@ func _on_hit_pressed() -> void:
 func _on_stand_pressed() -> void:
 	standPressed = true # Replace with function body.
 	
-func cheat(gameSlow: bool) -> void:
+func cheat(gameSlow: bool) -> int:
+	$Node2D2/Label4.show()
+	$Node2D2/Label4.text = "CHEAT METER"
 	$AudioStreamPlayer2D2.play()
 	#$AudioStreamPlayer2D.stream_paused = true
 	$AudioStreamPlayer2D.pitch_scale = 1
@@ -378,34 +380,41 @@ func cheat(gameSlow: bool) -> void:
 	$Hit.release_focus()
 	$Cheat.release_focus()
 	var tween = get_tree().create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if !gameSlow:
 		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 108, 0.8)#og 131
 		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 206, 0.8)#og 131
 	else:
-		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 108, 0.27)#og 131
-		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 206, 0.27)#og 131
-
+		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 108, 0.35)#og 131
+		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 206, 0.35)#og 131
 	tween.set_loops()
-	tween.set_ease(Tween.EASE_IN_OUT)
+	#tween.set_ease(Tween.EASE_IN_OUT)
 	tween.play()
 	await $Button.pressed
 	tween.stop()
 	cheatMeterTimes += 1
-	if $Node2D/Area2D2/AnimatedSprite2D2.position.x >= 154 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 160:
-		cheatMeterTotal += 2
-	elif ($Node2D/Area2D2/AnimatedSprite2D2.position.x >= 137 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 153) or ($Node2D/Area2D2/AnimatedSprite2D2.position.x >= 161 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 177):
-		cheatMeterTotal += 1
+	var points = 0
+	if $Node2D/Area2D2/AnimatedSprite2D2.position.x >= 153 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 160:
+		points = 2
+		$Node2D2/Label4.text = "PERFECT"
+	elif ($Node2D/Area2D2/AnimatedSprite2D2.position.x >= 137 and $Node2D/Area2D2/AnimatedSprite2D2.position.x < 154) or ($Node2D/Area2D2/AnimatedSprite2D2.position.x > 160 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 177):
+		$Node2D2/Label4.text = "ALMOST"
+		points = 1
 	else:
-		cheatMeterTotal += 0
-	await get_tree().create_timer(0.25).timeout
+		$Node2D2/Label4.text = "BETTER LUCK NEXT TIME"
+	cheatMeterTotal += points
+
+	await get_tree().create_timer(0.5).timeout
 	Engine.time_scale = 1
 	$Node2D.visible = false
 	#$AudioStreamPlayer2D.stream_paused = false
 	$AudioStreamPlayer2D.pitch_scale = 1.5
 
 	$AudioStreamPlayer2D2.stop()
+	$Node2D2/Label4.hide()
 
 	setGlow(0.345)
+	return points
 
 
 func countValue(card) -> int:
@@ -441,3 +450,4 @@ func _on_cheat_pressed() -> void:
 	await get_tree().create_timer(0.5).timeout
 	$Cheat.hide()
 	$AnimatedSprite2D5.hide()
+	$Node2D2.visible = true

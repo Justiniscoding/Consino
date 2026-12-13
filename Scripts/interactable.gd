@@ -44,6 +44,7 @@ func _ready() -> void:
 
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", load("res://Art/main font.png"))
 	label.set_anchors_preset(Control.LayoutPreset.PRESET_CENTER)
 
 	label.add_theme_font_size_override("font_size", 8)

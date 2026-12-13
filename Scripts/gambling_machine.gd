@@ -34,7 +34,6 @@ func interaction() -> void:
 
 	machine_tween.tween_property(ui_node.get_node("ColorRect"), "color:a", 0.7, 0.1)
 	machine_tween.parallel().tween_property(get_tree().current_scene.get_node("UI/Top Bar"), "position:y", -33, 0.2)
-	# machine_tween.tween_property(scene, "position:y", 0, 0.2)
 
 	Global.quick_tween(scene, "position:y", 0, 0.2)
 
@@ -53,7 +52,12 @@ func exited() -> void:
 	# machine_tween.parallel().tween_property(scene, "position:y", 320.0, 0.4)
 	machine_tween.tween_property(ui_node.get_node("ColorRect"), "color:a", 0.0, 0.5)
 
-	Global.quick_tween(scene, "position:y", 320.0, 0.2)
-
+	Global.quick_tween(scene, "position:y", 320.0, 0.2).finished.connect(func (): 
+		# if "BlackJack" in scene.name:
+		# 	scene.queue_free()
+		# 	Global.playingMainMusic = true)
+		scene.queue_free()
+		Engine.time_scale = 1.0
+		Global.playingMainMusic = true)
 
 	machine_tween.play()

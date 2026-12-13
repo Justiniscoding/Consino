@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://vppncqs1e7es" path="res://Scripts/higher_or_lower.gd" id="1_w6duo"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="2_14xg0"]
 [ext_resource type="Texture2D" uid="uid://d5b6xufadjer" path="res://Art/Higher or lower.png" id="3_u045x"]
+[ext_resource type="FontFile" uid="uid://70oqr2ytd3dr" path="res://Art/main font.png" id="4_n5r2r"]
 [ext_resource type="PackedScene" uid="uid://cf2y372qbg0mu" path="res://Scenes/dice.tscn" id="4_nb75l"]
 [ext_resource type="Texture2D" uid="uid://cbw4o12xrptv8" path="res://Art/newbuttons.png" id="5_v81fl"]
+[ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="7_xhcsc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xs5hf"]
 atlas = ExtResource("5_v81fl")
@@ -31,10 +33,32 @@ texture = ExtResource("3_u045x")
 centered = false
 
 [node name="Label" type="Label" parent="." unique_id=409444487]
-offset_left = 137.0
-offset_top = 68.0
-offset_right = 264.0
-offset_bottom = 91.0
+visible = false
+offset_left = 107.0
+offset_top = 95.0
+offset_right = 234.0
+offset_bottom = 118.0
+theme_override_fonts/font = ExtResource("4_n5r2r")
+theme_override_font_sizes/font_size = 20
+text = "NEXT ROLL WILL BE"
+
+[node name="Equation" type="Label" parent="." unique_id=1202746598]
+visible = false
+offset_left = 146.0
+offset_top = 64.0
+offset_right = 273.0
+offset_bottom = 128.0
+theme_override_fonts/font = ExtResource("4_n5r2r")
+theme_override_font_sizes/font_size = 64
+text = "+   ="
+
+[node name="Sum" type="Label" parent="." unique_id=928924506]
+visible = false
+offset_left = 242.0
+offset_top = 74.0
+offset_right = 282.0
+offset_bottom = 97.0
+theme_override_fonts/font = ExtResource("7_xhcsc")
 
 [node name="Die1" parent="." unique_id=1042613212 instance=ExtResource("4_nb75l")]
 position = Vector2(119, 80)
