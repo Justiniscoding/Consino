@@ -49,4 +49,4 @@ func _process(_delta: float) -> void:
 		$Lose.play()
 		DialogManager.load_dialog(["Ohh what am I doing", "I am cheating and I still lose to this casino", "I should pack my bags and get a job."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
-		queue_free()
+		get_tree().reload_current_scene()

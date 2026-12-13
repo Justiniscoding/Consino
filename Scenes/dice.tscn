@@ -7,45 +7,42 @@
 [node name="Dice" type="Node2D" unique_id=1042613212]
 script = ExtResource("1_7cx2c")
 
-[node name="Face1" type="Sprite2D" parent="." unique_id=1991242598]
-visible = false
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1782219539]
+stream = ExtResource("3_3jar1")
+
+[node name="Faces" type="Node2D" parent="." unique_id=2127952271]
+
+[node name="Face1" type="Sprite2D" parent="Faces" unique_id=1991242598]
 texture = ExtResource("1_oq2hn")
 hframes = 2
 vframes = 6
 
-[node name="Face2" type="Sprite2D" parent="." unique_id=1989996901]
-visible = false
+[node name="Face2" type="Sprite2D" parent="Faces" unique_id=1989996901]
 texture = ExtResource("1_oq2hn")
 hframes = 2
 vframes = 6
 frame = 2
 
-[node name="Face3" type="Sprite2D" parent="." unique_id=1922439352]
-visible = false
+[node name="Face3" type="Sprite2D" parent="Faces" unique_id=1922439352]
 texture = ExtResource("1_oq2hn")
 hframes = 2
 vframes = 6
 frame = 4
 
-[node name="Face4" type="Sprite2D" parent="." unique_id=1395491148]
-visible = false
+[node name="Face4" type="Sprite2D" parent="Faces" unique_id=1395491148]
 texture = ExtResource("1_oq2hn")
 hframes = 2
 vframes = 6
 frame = 6
 
-[node name="Face5" type="Sprite2D" parent="." unique_id=1963084175]
-visible = false
+[node name="Face5" type="Sprite2D" parent="Faces" unique_id=1963084175]
 texture = ExtResource("1_oq2hn")
 hframes = 2
 vframes = 6
 frame = 8
 
-[node name="Face6" type="Sprite2D" parent="." unique_id=875387725]
+[node name="Face6" type="Sprite2D" parent="Faces" unique_id=875387725]
 texture = ExtResource("1_oq2hn")
 hframes = 2
 vframes = 6
 frame = 10
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1782219539]
-stream = ExtResource("3_3jar1")

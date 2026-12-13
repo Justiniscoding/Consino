@@ -7,7 +7,7 @@ var stop_time = randf_range(1.0, 2.5)
 
 var spin_timer = 0
 
-@onready var current := $Face6
+@onready var current := $Faces/Face6
 
 @onready var base_pos := position
 @onready var target_pos := position
@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 		current.hide()
 		var last = current
 		while last == current:
-			current = get_children().pick_random()
+			current = get_node("Faces").get_children().pick_random()
 		current.show()
 	else:
 		spin_timer -= delta
@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 			current.hide()
 			var last = current
 			while last == current:
-				current = get_children().pick_random()
+				current = get_node("Faces").get_children().pick_random()
 			current.show()
 			target_pos = base_pos
 			stopped = true
