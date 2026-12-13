@@ -283,12 +283,12 @@ func calculate_win() -> void:
 
 		other_high_card = total_second_highest if hand_high_card == total_highest else total_highest
 
-		print("THIS HAND HAS")
-		print(best_hand)
-		print(hand_high_card)
-		print(other_high_card)
-		print("the highest was ", total_highest)
-		print("the second highest was ", total_second_highest)
+		# print("THIS HAND HAS")
+		# print(best_hand)
+		# print(hand_high_card)
+		# print(other_high_card)
+		# print("the highest was ", total_highest)
+		# print("the second highest was ", total_second_highest)
 
 		if hand_index != 2 or not player_did_fold:
 			if best_hand > overall_best_hand:
@@ -446,22 +446,22 @@ func show_next_cards() -> void:
 func cpu_actions() -> void:
 	hide_buttons()
 
-	print("here on turn ", turn_number)
-	print(first_check)
-	print(in_for)
+	# print("here on turn ", turn_number)
+	# print(first_check)
+	# print(in_for)
 
 	await get_tree().create_timer(0.25).timeout
 
 	if in_for[0] == in_for[1] and in_for[0] == in_for[2] and first_check == -1 and pot != 0 and did_action:
 		did_action = false
-		print("showing turn ", turn_number)
+		# print("showing turn ", turn_number)
 		await show_next_cards()
 		if game_over:
 			return
 
 	if first_check == ((turn_number) % 3) and first_check != -1 and did_action:
 		did_action = false
-		print("showing turn ", turn_number)
+		# print("showing turn ", turn_number)
 		await show_next_cards()
 		if game_over:
 			return
@@ -535,14 +535,14 @@ func cpu_actions() -> void:
 	if turn_number % 3 == 1:
 		if in_for[0] == in_for[1] and in_for[0] == in_for[2] and first_check == -1 and pot != 0 and did_action:
 			did_action = false
-			print("showing turn ", turn_number)
+			# print("showing turn ", turn_number)
 			await show_next_cards()
 			if game_over:
 				return
 
 		if first_check == ((turn_number - 1) % 3) and did_action:
 			did_action = false
-			print("showing turn ", turn_number)
+			# print("showing turn ", turn_number)
 			await show_next_cards()
 			if game_over:
 				return

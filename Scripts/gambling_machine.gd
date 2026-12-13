@@ -25,7 +25,6 @@ func interaction() -> void:
 
 	scene.position.y = 320
 
-	ui_node.get_node("ColorRect").color.a = 0
 	ui_node.show()
 
 	if machine_tween and machine_tween.is_running():
@@ -35,7 +34,9 @@ func interaction() -> void:
 
 	machine_tween.tween_property(ui_node.get_node("ColorRect"), "color:a", 0.7, 0.1)
 	machine_tween.parallel().tween_property(get_tree().current_scene.get_node("UI/Top Bar"), "position:y", -33, 0.2)
-	machine_tween.tween_property(scene, "position:y", 0, 0.2)
+	# machine_tween.tween_property(scene, "position:y", 0, 0.2)
+
+	Global.quick_tween(scene, "position:y", 0, 0.2)
 
 	machine_tween.play()
 
@@ -49,14 +50,10 @@ func exited() -> void:
 	machine_tween = get_tree().create_tween()
 
 	machine_tween.tween_property(get_tree().current_scene.get_node("UI/Top Bar"), "position:y", 0, 0.4)
-	machine_tween.parallel().tween_property(scene, "position:y", 320.0, 0.4)
+	# machine_tween.parallel().tween_property(scene, "position:y", 320.0, 0.4)
 	machine_tween.tween_property(ui_node.get_node("ColorRect"), "color:a", 0.0, 0.5)
 
+	Global.quick_tween(scene, "position:y", 320.0, 0.2)
+
+
 	machine_tween.play()
-
-	await machine_tween.finished
-
-	for child in ui_node.get_children():
-		if not child is ColorRect:
-			child.hide()
-	ui_node.hide()
