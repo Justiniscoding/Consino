@@ -28,7 +28,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Global.playingMainMusic:
 		if Global.heat == 0:
-			$AudioStreamPlayer2D.stream_paused = false
+			if $AudioStreamPlayer2D.stream_paused:
+				$AudioStreamPlayer2D.stream_paused = false
 		else:
 			if $HeatSong.stream_paused:
 				$HeatSong.stream_paused = false
