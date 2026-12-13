@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_qmpik"]
 [ext_resource type="PackedScene" uid="uid://dba2nhqv0whlg" path="res://Scenes/action_button.tscn" id="4_ktyqh"]
 [ext_resource type="Texture2D" uid="uid://16f7d6acnpuy" path="res://Art/pokerhands.png" id="5_0g5d2"]
+[ext_resource type="AudioStream" uid="uid://mb4b6bo8sld" path="res://Music/PLAYING CARD PFFT.mp3" id="7_47eam"]
+[ext_resource type="AudioStream" uid="uid://cp2du53jfciax" path="res://Music/DECK SHUFFLE.mp3" id="8_ca1rx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7c2xb"]
 shader = ExtResource("1_0g5d2")
@@ -149,3 +151,9 @@ rotation = -0.7853982
 scale = Vector2(1, 1e-05)
 texture = ExtResource("5_0g5d2")
 vframes = 10
+
+[node name="Deal" type="AudioStreamPlayer2D" parent="." unique_id=1192376613]
+stream = ExtResource("7_47eam")
+
+[node name="Shuffle" type="AudioStreamPlayer2D" parent="." unique_id=1409600463]
+stream = ExtResource("8_ca1rx")

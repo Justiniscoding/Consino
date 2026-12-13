@@ -7,7 +7,9 @@ var maxWaitTime = 10
 var velocity = Vector2.ZERO
 var turnSpeed := 4.0
 
-var sentences = [["Contact gambling anonymous if you are having issues"], ["Can I get some money"], ["AHHH You look shady, get away from me"], ["Im hitting it big tonight"]]
+var sentences1 = [["Contact gambling anonymous if you are having issues"], ["What are you looking at"]]
+var sentences2 = [["AHHH You look shady, get away from me"], ["Im hitting it big tonight"],["Can I get some money"],["GO AWAY, I'm on a winning streak", "Unless you have money for me..."]]
+var sentences3 = [["Ohh hey, how are you?"]]
 var cheating_timer = 0
 var lost_player = 0
 
@@ -36,11 +38,20 @@ func _ready() -> void:
 	
 func interaction() -> void:
 	var closeUp
+	var sentence
 	if npcNUM == 1:
-		closeUp = "res://Art/close up waiter.png"
+		closeUp = "res://Art/Char cLose up security.png"
+		sentence = sentences1.pick_random()
 	elif npcNUM == 2:
 		closeUp = "res://Art/close up grammy.png"
-	DialogManager.load_dialog(sentences.pick_random(), load(closeUp))
+		sentence = sentences2.pick_random()
+	elif npcNUM == 3:
+		closeUp = "res://Art/char close casino owner.png"
+		sentence = sentences3.pick_random()
+		
+		
+
+	DialogManager.load_dialog(sentence, load(closeUp))
 	playing_dialog = true
 
 func exited_interaction() -> void:

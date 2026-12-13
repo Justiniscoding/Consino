@@ -61,7 +61,8 @@ func move_from_deck(pos: Vector2, rot: float) -> Node:
 func deal() -> void:
 	for i in 6:
 		var card = move_from_deck(card_hand_positions[i], card_hand_rotations[i])
-
+		
+		$Deal.play()
 		await card.move_finished
 
 		hands[i % 3].push_back(card)
@@ -78,6 +79,7 @@ func flop() -> void:
 	for i in 3:
 		var card = move_from_deck(Vector2(80, 66) + Vector2(i * 40, 0), 0)
 		board.push_back(card)
+		$Deal.play()
 		await card.move_finished
 		card.z_index = i + 1
 
@@ -93,6 +95,7 @@ func turn() -> void:
 
 	var card = move_from_deck(Vector2(200, 66), 0)
 	board.push_back(card)
+	$Deal.play()
 	await card.move_finished
 	card.z_index = 4
 
@@ -105,6 +108,7 @@ func river() -> void:
 
 	var card = move_from_deck(Vector2(240, 66), 0)
 	board.push_back(card)
+	$Deal.play()
 	await card.move_finished
 	card.z_index = 5
 
@@ -367,7 +371,7 @@ func return_home() -> void:
 			card.toggle_grayscale()
 		if not card.position.is_equal_approx(Vector2(40, 65)):
 			card.move_to(Vector2(40, 65), 0)
-
+			$Shuffle.play()
 			if not card.face_down:
 				card.flip()
 
