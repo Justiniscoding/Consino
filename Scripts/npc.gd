@@ -24,6 +24,8 @@ var isWaiting = false
 
 var is_chasing = false
 
+var close_timer = 0
+
 func _ready() -> void:
 	if npcNUM == -1:
 		npcNUM = randi_range(2, 3)
@@ -139,10 +141,14 @@ func _physics_process(_delta: float) -> void:
 					is_chasing = true
 					
 					if (position - body.position).length() < 30.0:
-						body.set_physics_process(false)
-						DialogManager.load_dialog(["WHAT ARE YOU DOING, GET OUT OF HERE"], load("res://Art/Char cLose up security.png"))
-						await DialogManager.dialog_finished
-						get_tree().reload_current_scene()
+						close_timer += _delta
+						if close_timer >= 0.5:
+							body.set_physics_process(false)
+							DialogManager.load_dialog(["WHAT ARE YOU DOING, GET OUT OF HERE"], load("res://Art/Char cLose up security.png"))
+							await DialogManager.dialog_finished
+							get_tree().reload_current_scene()
+					else:
+						close_timer = 0
 
 		var did_cheat = false
 
