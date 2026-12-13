@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://7ytht7f6m6pe"]
+
+[ext_resource type="Texture2D" uid="uid://c4xp0sa2dqpnu" path="res://Art/Con-sino start scene.png" id="1_1rerr"]
+[ext_resource type="Script" uid="uid://d3pki4sdy41r7" path="res://Scripts/menu.gd" id="1_cayip"]
+[ext_resource type="Texture2D" uid="uid://deupgptbkr1tt" path="res://Art/Casino.png" id="1_xhh6f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xhh6f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cayip"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_158mb"]
+
+[node name="Node2D" type="Node2D" unique_id=1942430702]
+script = ExtResource("1_cayip")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=343768050]
+texture = ExtResource("1_xhh6f")
+centered = false
+vframes = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1788727593]
+texture = ExtResource("1_1rerr")
+centered = false
+vframes = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=375063397]
+texture = ExtResource("1_1rerr")
+centered = false
+vframes = 3
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1089558498]
+texture = ExtResource("1_1rerr")
+centered = false
+vframes = 3
+frame = 2
+
+[node name="Button" type="Button" parent="." unique_id=827510859]
+offset_left = 135.0
+offset_top = 94.0
+offset_right = 212.0
+offset_bottom = 115.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xhh6f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_cayip")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_158mb")
+metadata/_edit_use_anchors_ = true

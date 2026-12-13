@@ -3,6 +3,8 @@ extends Node2D
 var region_max = 159.0
 
 func _ready() -> void:
+	Engine.time_scale = 0.0
+	set_process(false)
 	Global.money_changed.connect(func ():
 		$UI/Label.text = "$" + str(Global.money))
 	
@@ -13,13 +15,17 @@ func _ready() -> void:
 			$UI/AnimatedSprite2D.play()
 			await $UI/AnimatedSprite2D.animation_finished
 			$UI/AnimatedSprite2D.play("loop"))
+	await $CanvasLayer/Button.pressed
+	Engine.time_scale = 1.0
+	$CanvasLayer.queue_free()
 	DialogManager.load_dialog(["Ahh a new casino to plunder.", 
 	"Looks like I need to go to the different games", "and make some money." , "Hehe, and maybe I will cheat along the way.", "I should use WASD to navigate", "E to interact with everything", "like people and games", "and SPACE to cheat in blackjack.", "Ive got all the tools for the job", "lets just not get caught by security.", "If that does happen, my heat level will go up", "and if it hits eleven Ive gotta be on my toes.", "Lets do this"], load("res://Art/cose up marcellus.png"))
 	await DialogManager.dialog_finished
-	await get_tree().create_timer(2.0).timeout
-	# Global.increase_heat(11)
+	
+
 
 func _process(_delta: float) -> void:
+	set_process(true)
 	if Global.playingMainMusic and ($AudioStreamPlayer2D.playing == false and $HeatSong.playing == false):
 		if Global.heat == 0:
 			$AudioStreamPlayer2D.stream_paused = false

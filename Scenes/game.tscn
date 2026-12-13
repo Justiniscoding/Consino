@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c35u3cw7f405l" path="res://Scenes/poker.tscn" id="12_rku1e"]
 [ext_resource type="PackedScene" uid="uid://2dcyfbjwj4nh" path="res://Scenes/black_jack.tscn" id="13_rfjv2"]
 [ext_resource type="AudioStream" uid="uid://bxa0u57kndp8k" path="res://Music/Heat.wav" id="15_nb51f"]
+[ext_resource type="Texture2D" uid="uid://c4xp0sa2dqpnu" path="res://Art/Con-sino start scene.png" id="16_nnt18"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
 atlas = ExtResource("4_1phco")
@@ -129,6 +130,12 @@ height = 114.00001
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rfjv2"]
 radius = 22.0
 height = 100.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ewbju"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_85qyi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iivbl"]
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 script = ExtResource("1_v158k")
@@ -835,3 +842,39 @@ navigation_polygon = SubResource("NavigationPolygon_4042a")
 
 [node name="HeatSong" type="AudioStreamPlayer2D" parent="." unique_id=1918627913]
 stream = ExtResource("15_nb51f")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=109479312]
+layer = 9999
+
+[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer" unique_id=278905732]
+texture = ExtResource("2_1phco")
+centered = false
+vframes = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1281150340]
+texture = ExtResource("16_nnt18")
+centered = false
+vframes = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=2112309352]
+texture = ExtResource("16_nnt18")
+centered = false
+vframes = 3
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer" unique_id=642255408]
+texture = ExtResource("16_nnt18")
+centered = false
+vframes = 3
+frame = 2
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1736617291]
+offset_left = 135.0
+offset_top = 94.0
+offset_right = 212.0
+offset_bottom = 115.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ewbju")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_85qyi")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_iivbl")
+metadata/_edit_use_anchors_ = true
