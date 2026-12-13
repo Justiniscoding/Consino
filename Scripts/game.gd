@@ -2,6 +2,8 @@ extends Node2D
 
 var region_max = 159.0
 
+var played_heat = false
+
 func _ready() -> void:
 	Engine.time_scale = 0.0
 	set_process(false)
@@ -21,28 +23,27 @@ func _ready() -> void:
 	DialogManager.load_dialog(["Ahh a new casino to plunder.", 
 	"Looks like I need to go to the different games", "and make some money." , "Hehe, and maybe I will cheat along the way.", "I should use WASD to navigate", "E to interact with everything", "like people and games", "and SPACE to cheat in blackjack.", "Ive got all the tools for the job", "lets just not get caught by security.", "If that does happen, my heat level will go up", "and if it hits eleven Ive gotta be on my toes.", "Lets do this"], load("res://Art/cose up marcellus.png"))
 	await DialogManager.dialog_finished
-	
-
+	set_process(true)
 
 func _process(_delta: float) -> void:
-	set_process(true)
-	if Global.playingMainMusic and ($AudioStreamPlayer2D.playing == false and $HeatSong.playing == false):
+	if Global.playingMainMusic:
 		if Global.heat == 0:
 			$AudioStreamPlayer2D.stream_paused = false
 		else:
 			if $HeatSong.stream_paused:
 				$HeatSong.stream_paused = false
-			else:
+			elif not played_heat:
+				played_heat = true
 				$HeatSong.play()
 			$AudioStreamPlayer2D.stream_paused = true
-	elif !Global.playingMainMusic:
+	else:
 		$AudioStreamPlayer2D.stream_paused = true
 	
 	if Global.money >= 10000:
 		await DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
 		queue_free()
-	elif Global.money <= 0:
+	elif Global.money <= 0 and Global.can_interact:
 		DialogManager.load_dialog(["Ohh what am I doing", "I am cheating and I still lose to this casino", "I should pack my bags and get a job."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
 		queue_free()
