@@ -3,9 +3,14 @@ extends Interactable
 var playing_dialog = false
 var speed = 50
 var minWaitTime = 3
-var maxWaitTime = 6
+var maxWaitTime = 10
 var velocity = Vector2.ZERO
 var turnSpeed := 4.0
+
+var sentences = [["Contact gambling anonymous if you are having issues"], ["Hi there", "im an npc"], ["Can I get some money"], ["AHHH!!! You look shady, get away from me"], ["I'm hitting it big tonight!"]]
+
+@export var npcNUM = randi_range(1,2)
+@export var is_security := false
 
 
 @onready var navAgent = $NavigationAgent2D
@@ -21,7 +26,7 @@ func _ready() -> void:
 	goToNextMarker()
 	
 func interaction() -> void:
-	DialogManager.load_dialog(["I am an npc", "I do npc things", "ALL CAPS TEST"], load("res://icon.svg"))
+	DialogManager.load_dialog(sentences.pick_random(), load("res://icon.svg"))
 	playing_dialog = true
 
 func exited_interaction() -> void:
@@ -61,11 +66,42 @@ func _physics_process(_delta: float) -> void:
 	if (DialogManager.showing_dialog && playing_dialog) or isWaiting or navAgent.is_navigation_finished():
 		velocity = Vector2.ZERO
 		navAgent.velocity = Vector2.ZERO
+		$AnimatedSprite2D.play("WALKDOWN"+ str(npcNUM))
+		$AnimatedSprite2D.stop()
+		$AnimatedSprite2D.frame = 0
 		return
 	var nextPoint = navAgent.get_next_path_position()
 	var desired = global_position.direction_to(nextPoint) * speed
 	velocity = velocity.lerp(desired, turnSpeed * _delta)
 	navAgent.velocity = velocity  
+	# if velocity.y > 0:
+	# 	$AnimatedSprite2D.play("WALKDOWN" + str(npcNUM))
+	# elif velocity.y < 0:
+	# 	$AnimatedSprite2D.play("WALKUP" + str(npcNUM))
+	# elif velocity.x < 0:
+	# 	$AnimatedSprite2D.play("WALKLEFT" + str(npcNUM))
+	# elif velocity.y < 0:
+	# 	$AnimatedSprite2D.play("WALKRIGHT" + str(npcNUM))
+	# else:
+	# 	$AnimatedSprite2D.play("WALKDOWN"+ str(npcNUM))
+	# 	$AnimatedSprite2D.stop()
+	# 	$AnimatedSprite2D.frame = 0
+	if abs(velocity.x) > abs(velocity.y):
+		if velocity.x > 0.1:
+			$AnimatedSprite2D.play("WALKRIGHT" + str(npcNUM))
+		elif velocity.x < -0.1:
+			$AnimatedSprite2D.play("WALKLEFT" + str(npcNUM))
+	else:
+		if velocity.y > 0.1:
+			$AnimatedSprite2D.play("WALKDOWN" + str(npcNUM))
+		elif velocity.y < -0.1:
+			$AnimatedSprite2D.play("WALKUP" + str(npcNUM))
+	
+	if velocity.is_zero_approx():
+		$AnimatedSprite2D.stop()
+		$AnimatedSprite2D.frame = 0
+
+
 	#if not isWaiting or not navAgent.is_navigation_finished():
 		#var nextPoint = navAgent.get_next_path_position()
 		#global_position = global_position.move_toward(nextPoint, speed * _delta)

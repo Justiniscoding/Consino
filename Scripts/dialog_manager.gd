@@ -7,7 +7,7 @@ var showing_dialog = false
 func get_dialog() -> Node:
 	return get_tree().current_scene.get_node("Dialog")
 
-func load_dialog(dialog: Array[String], image: CompressedTexture2D) -> void:
+func load_dialog(dialog, image: CompressedTexture2D) -> void:
 	showing_dialog = true
 	get_dialog().load_dialog(dialog, image)
 
