@@ -286,7 +286,7 @@ shape = SubResource("CircleShape2D_g6unj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1506424823]
 position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_4042a")
-animation = &"WALKRIGHT2"
+animation = &"WALKDOWN1"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="body_exited"]

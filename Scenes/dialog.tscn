@@ -28,7 +28,6 @@ frame = 5
 
 [node name="Character" type="Sprite2D" parent="Outline" unique_id=490133874]
 position = Vector2(28, 141)
-scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_irs7l")
 
 [node name="Dialog" type="Label" parent="." unique_id=650739227]
