@@ -137,6 +137,11 @@ func _physics_process(_delta: float) -> void:
 					saw_player = true
 					isWaiting = false
 					is_chasing = true
+					
+					if position - body.position < Vector2(1, 1):
+						get_tree().quit()
+				
+				
 
 		var did_cheat = false
 
