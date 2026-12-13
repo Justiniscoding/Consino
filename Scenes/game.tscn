@@ -6,13 +6,70 @@
 [ext_resource type="Texture2D" uid="uid://dhbmyhu8s87pj" path="res://Art/Casino.png" id="2_1phco"]
 [ext_resource type="Texture2D" uid="uid://dkqqdyans6gj6" path="res://Art/UI With Text Box.png" id="2_ldgsr"]
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_o5yvi"]
+[ext_resource type="Texture2D" uid="uid://daruskduw41vu" path="res://Art/UI lvl 11.png" id="4_1phco"]
 [ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
+[ext_resource type="FontFile" uid="uid://ciiyggi5ev33a" path="res://Art/heat font.png" id="6_nb51f"]
 [ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://ramudv84eysk" path="res://Scenes/higher_or_lower.tscn" id="8_v158k"]
 [ext_resource type="Texture2D" uid="uid://ydou66lqabyj" path="res://Art/Casino Owner For MFG JAM.png" id="9_h4fw4"]
 [ext_resource type="PackedScene" uid="uid://c35u3cw7f405l" path="res://Scenes/poker.tscn" id="12_rku1e"]
 [ext_resource type="PackedScene" uid="uid://2dcyfbjwj4nh" path="res://Scenes/black_jack.tscn" id="13_rfjv2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
+atlas = ExtResource("4_1phco")
+region = Rect2(0, 1080, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb51f"]
+atlas = ExtResource("4_1phco")
+region = Rect2(320, 1080, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnt18"]
+atlas = ExtResource("4_1phco")
+region = Rect2(640, 1080, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewbju"]
+atlas = ExtResource("4_1phco")
+region = Rect2(960, 1080, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85qyi"]
+atlas = ExtResource("4_1phco")
+region = Rect2(1280, 1080, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iivbl"]
+atlas = ExtResource("4_1phco")
+region = Rect2(1600, 1080, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xs5hf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1phco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb51f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnt18")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewbju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85qyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iivbl")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 5.0
+}]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4042a"]
 vertices = PackedVector2Array(109, 421.25, 47, 421.03906, 47, 384.5, 109, 384.5, 153, 84, 47, 84, 47, 83, 153, 83, 779, 416.5, 913, 421, 608, 421, 663, 416.5, 856, 403, 780, 403, 779, 355.5, 780, 353, 608, 438.6797, 606, 434, 606, 368, 559.1719, 437.6875, 545, 434, 913, 352.5, 856, 353, 807, 352.5, 806, 228.5, 806, 289.5, 663, 355.5, 644, 277, 644, 211, 758, 153.89844, 337.89063, 145, 337.95313, 149.5, 230, 149.5, 230, 145, 337.17188, 83, 337.1797, 84, 230, 84, 229, 83, 229, 111, 623, 169, 623, 83, 758, 83, 913, 154.89844, 913, 228.5, 602, 211, 602, 175, 575.8125, 169, 574.7578, 172.14844, 504, 175, 504, 265, 458, 265, 458, 175, 414, 368, 378, 277, 378, 265, 545, 368, 583, 265, 583, 277, 913, 289.5, 913, 291.5, 807, 291.5, 414, 434, 558.15625, 529, 401, 529, 401, 438.29688, 353, 434, 350.04688, 437.27344, 349.03906, 422.04688, 353, 368, 185, 421.5, 185, 416.5, 299, 416.5, 299, 355.5, 317, 277, 183, 355.5, 183, 373, 156, 373, 156, 323.5, 47, 323.5, 47, 322.5, 156, 322.5, 156, 261.5, 47, 261.5, 47, 210.5, 154, 210.5, 154, 149.5, 47, 149.5, 47, 145, 154, 145, 154, 111, 230, 210.5, 346, 168.89844, 360, 175, 346, 210.5, 360, 211, 317, 211)
@@ -90,10 +147,11 @@ centered = false
 vframes = 7
 
 [node name="Pause and Heat" type="Sprite2D" parent="UI" unique_id=910532811]
-texture = ExtResource("2_ldgsr")
+texture = ExtResource("4_1phco")
 centered = false
+hframes = 6
 vframes = 7
-frame = 1
+frame = 6
 
 [node name="Heat Thing" type="Sprite2D" parent="UI" unique_id=2021390824]
 texture = ExtResource("2_ldgsr")
@@ -106,7 +164,7 @@ position = Vector2(31, 7)
 texture = ExtResource("2_ldgsr")
 centered = false
 region_enabled = true
-region_rect = Rect2(31, 367, 159, 9)
+region_rect = Rect2(31, 367, 0, 9)
 
 [node name="Top" type="Sprite2D" parent="UI" unique_id=375403318]
 texture = ExtResource("2_ldgsr")
@@ -123,6 +181,20 @@ offset_bottom = 25.0
 theme_override_fonts/font = ExtResource("3_o5yvi")
 text = "$500"
 horizontal_alignment = 2
+
+[node name="Heat" type="Label" parent="UI" unique_id=1592733358]
+modulate = Color(1, 1, 1, 0.98039216)
+offset_left = 199.0
+offset_top = 8.0
+offset_right = 219.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("6_nb51f")
+theme_override_font_sizes/font_size = 13
+text = "0"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI" unique_id=293756477]
+sprite_frames = SubResource("SpriteFrames_xs5hf")
+centered = false
 
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
 position = Vector2(180, 77)
@@ -153,7 +225,6 @@ build_mode = 1
 polygon = PackedVector2Array(-62, -42, -63, -42, -63, 327, 241, 327, 241, 343, 290, 343, 291, 343, 291, 435, 479, 435, 479, 344, 529, 344, 529, 327, 833, 327, 833, 30, 678, 30, 678, -42, 610, -42, 610, -40, 588, -40, 588, -42, 513, -42, 513, 44, 470, 44, 470, 46, 448, 46, 448, 44, 428, 44, 428, 47, 425, 47, 425, 48, 415, 48, 415, 47, 412, 47, 412, 44, 358, 44, 358, 47, 355, 47, 355, 48, 345, 48, 345, 47, 342, 47, 342, 44, 322, 44, 322, 46, 300, 46, 300, 44, 257, 44, 257, -42, 181, -42, 181, -40, 153, -40, 153, -41, 153, -43, 33, -42, 33, -40, 11, -40, 11, -42)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=336231994]
-visible = false
 position = Vector2(0, -5)
 navigation_polygon = SubResource("NavigationPolygon_4042a")
 

@@ -7,10 +7,15 @@ func _ready() -> void:
 		$UI/Label.text = "$" + str(Global.money))
 	
 	Global.new_heat.connect(func (heat):
-		Global.quick_tween($UI/Progress, "region:size:x", region_max / 10 * heat, 1.0))
+		$"UI/Heat".text = str(heat)
+		await Global.quick_tween($UI/Progress, "region_rect:size:x", region_max / 10 * heat, 1.0).finished
+		if heat == 11:
+			$UI/AnimatedSprite2D.play()
+			await $UI/AnimatedSprite2D.animation_finished
+			$UI/AnimatedSprite2D.play("loop"))
 		
 	await get_tree().create_timer(2.0).timeout
-	Global.increase_heat(3)
+	Global.increase_heat(11)
 
 func _process(_delta: float) -> void:
 	if Global.playingMainMusic and $AudioStreamPlayer2D.playing == false:
