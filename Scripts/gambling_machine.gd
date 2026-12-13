@@ -64,14 +64,15 @@ func exited() -> void:
 		# if "BlackJack" in scene.name:
 		# 	scene.queue_free()
 		# 	Global.playingMainMusic = true)
-		scene.queue_free()
-		Engine.time_scale = 1.0
-		Global.playing_game = false
-		Global.playingMainMusic = true
-		if get_tree().current_scene.get_node("UI/Watch out").visible:
-			await get_tree().create_timer(1).timeout
-			await Global.quick_tween(get_tree().current_scene.get_node("UI/Watch out"), "modulate:a", 0.0, 0.3).finished
-			get_tree().current_scene.get_node("UI/Watch out").hide()
-			get_tree().current_scene.get_node("UI/Watch out").modulate.a = 1.0)
+		if scene:
+			scene.queue_free()
+			Engine.time_scale = 1.0
+			Global.playing_game = false
+			Global.playingMainMusic = true
+			if get_tree().current_scene.get_node("UI/Watch out").visible:
+				await get_tree().create_timer(1).timeout
+				await Global.quick_tween(get_tree().current_scene.get_node("UI/Watch out"), "modulate:a", 0.0, 0.3).finished
+				get_tree().current_scene.get_node("UI/Watch out").hide()
+				get_tree().current_scene.get_node("UI/Watch out").modulate.a = 1.0)
 
 	machine_tween.play()

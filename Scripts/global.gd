@@ -22,6 +22,7 @@ signal new_heat(amount: int)
 func reset() -> void:
 	heat = 0
 	money = 500
+	chasers = 0
 	_ready()
 	playingMainMusic = true
 	cheating = false

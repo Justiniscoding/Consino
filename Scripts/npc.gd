@@ -134,7 +134,7 @@ func _physics_process(_delta: float) -> void:
 		if $Chasing.has_overlapping_bodies():
 			for body in $Chasing.get_overlapping_bodies():
 				var random = randf()
-				if body.name == "Player" and (is_chasing or (random < (Global.heat / 300.0) or Global.heat == 11 or Global.chasers > 0)):
+				if body.name == "Player" and (is_chasing or (random < (Global.heat / 400.0) or Global.heat == 11 or Global.chasers > 0)):
 					navAgent.target_position = body.position + Vector2(0, 15.0)
 					saw_player = true
 					isWaiting = false
@@ -143,11 +143,15 @@ func _physics_process(_delta: float) -> void:
 						is_chasing = true
 						$NavigationAgent2D.time_horizon_agents = 0.01
 						$Chase.show()
+						if Global.chasers == 0:
+							close_timer = -2
+							if Global.playing_game:
+								Global.close_game.emit()
 						Global.chasers += 1
-					
-					if (position - body.position - Vector2(0, 15.0)).length() < 15.0 and not Global.playing_game:
+
+					if (position - body.position - Vector2(0, 15.0)).length() < 25.0 and not Global.playing_game:
 						close_timer += _delta
-						if close_timer >= 0.2:
+						if close_timer >= 0.5:
 							body.set_physics_process(false)
 							if not DialogManager.showing_dialog:
 								DialogManager.load_dialog(["WHAT ARE YOU DOING, GET OUT OF HERE"], load("res://Art/Char cLose up security.png"))
