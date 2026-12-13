@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c87d2b6fqi8sq"
+path="res://.godot/imported/PLACING CHIPS.mp3-864921c03430245db6fc47575ebbb537.mp3str"
+
+[deps]
+
+source_file="res://Music/PLACING CHIPS.mp3"
+dest_files=["res://.godot/imported/PLACING CHIPS.mp3-864921c03430245db6fc47575ebbb537.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

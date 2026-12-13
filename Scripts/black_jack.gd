@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
 					if playerHandValue <= 17:
 						deal(1)
 						var randNum = randf()
-						if randNum < 0.5:
+						if cheatOn and randNum < 0.5:
 							Engine.time_scale = 0.3
 							await cheat(true)
 						return
@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 					if playerHandValue <= 17:
 						deal(2)
 						var randNum = randf()
-						if randNum < 0.5:
+						if cheatOn and randNum < 0.5:
 							Engine.time_scale = 0.3
 							await cheat(true)
 						return
@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 					if playerHandValue <= 17:
 						deal(3)
 						var randNum = randf()
-						if randNum < 0.5:
+						if cheatOn and randNum < 0.5:
 							Engine.time_scale = 0.3
 							await cheat(true)
 						return
@@ -165,7 +165,7 @@ func _physics_process(delta: float) -> void:
 			if hitPressed:
 				deal(4)
 				hitPressed = false
-			if standPressed or getValueOfHand(yourHand) > 21:
+			if standPressed or getValueOfHand(yourHand) >= 21:
 				yourScore = getValueOfHand(yourHand)
 				currentTurn += 1
 				standPressed = false
@@ -178,6 +178,7 @@ func _physics_process(delta: float) -> void:
 	
 func initialDeal() -> void:
 	for i in 2:	
+		$Deal.play()
 		var player1Card = deck.pick_random()
 		player1Hand.append(player1Card)
 		player1Card.z_index = 999
@@ -187,6 +188,8 @@ func initialDeal() -> void:
 		await get_tree().create_timer(0.5).timeout
 		player1Card.z_index = 700 + i
 	for i in 2:	
+		$Deal.play()
+
 		var yourCard = deck.pick_random()
 		yourHand.append(yourCard)
 		deck.erase(yourCard)
@@ -196,6 +199,8 @@ func initialDeal() -> void:
 		await get_tree().create_timer(0.5).timeout
 		yourCard.z_index = 700 + i
 	for i in 2:	
+		$Deal.play()
+
 		var player2Card = deck.pick_random()
 		player2Hand.append(player2Card)
 		deck.erase(player2Card)
@@ -205,6 +210,8 @@ func initialDeal() -> void:
 		await get_tree().create_timer(0.5).timeout
 		player2Card.z_index = 700 + i
 	for i in 2:	
+		$Deal.play()
+
 		var player3Card = deck.pick_random()
 		player3Hand.append(player3Card)
 		deck.erase(player3Card)
@@ -246,7 +253,8 @@ func deal(playerNum) -> void:
 	deck.erase(cardToDeal)
 	#await get_tree().create_timer(0.5).timeout
 	if playerNum == 1:
-		await get_tree().create_timer(randf_range(1, 2)).timeout
+		await get_tree().create_timer(randf_range(1,2)).timeout
+		$Deal.play()
 		player1Hand.append(cardToDeal)
 		cardToDeal.z_index = 999
 		cardToDeal.move_to(Vector2(57 + (8 * (player1Hand.size() - 1)),121 + (3 * (player1Hand.size() -1))), 45)
@@ -254,7 +262,8 @@ func deal(playerNum) -> void:
 		await cardToDeal.move_finished
 		cardToDeal.z_index = 750 + player1Hand.size()
 	if playerNum == 2:
-		await get_tree().create_timer(randf_range(1, 2)).timeout
+		await get_tree().create_timer(randf_range(1,2)).timeout
+		$Deal.play()
 		player2Hand.append(cardToDeal)
 		cardToDeal.z_index = 999
 		cardToDeal.move_to(Vector2(Vector2(265 + (0 * (player2Hand.size() -1)),119 - (13 * (player2Hand.size()-1)))), -45)
@@ -262,7 +271,8 @@ func deal(playerNum) -> void:
 		await cardToDeal.move_finished
 		cardToDeal.z_index = 750 + player2Hand.size()
 	if playerNum == 3:
-		await get_tree().create_timer(randf_range(1, 2)).timeout
+		$Deal.play()
+		await get_tree().create_timer(randf_range(1,2)).timeout
 		player3Hand.append(cardToDeal)
 		cardToDeal.z_index = 999
 		cardToDeal.move_to(Vector2(Vector2(160 + (8 * (player3Hand.size() -1)),62 - (0 * (player3Hand.size()-1)))), 0)
@@ -270,6 +280,7 @@ func deal(playerNum) -> void:
 		await cardToDeal.move_finished
 		cardToDeal.z_index = 750 + player3Hand.size()
 	if playerNum == 4:
+		$Deal.play()
 		yourHand.append(cardToDeal)
 		cardToDeal.z_index = 999
 		cardToDeal.move_to(Vector2(Vector2(160 + (8 * (yourHand.size() -1)),129 - (0 * (yourHand.size() -1)))), 0)
@@ -315,6 +326,7 @@ func on_bet(amount) -> void:
 		set_physics_process(true)
 	
 func return_home() -> void:
+	$Shuffle.play()
 	var reShuffle = deck.size() <= 13
 	for card in cards:
 		if card in deck or card in discard:

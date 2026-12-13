@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://don53pqmuoec"
+path="res://.godot/imported/SLOT MACHINE NOTHING.mp3-4d24e2abb5520ec25ce6f634fe428365.mp3str"
+
+[deps]
+
+source_file="res://Music/SLOT MACHINE NOTHING.mp3"
+dest_files=["res://.godot/imported/SLOT MACHINE NOTHING.mp3-4d24e2abb5520ec25ce6f634fe428365.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
