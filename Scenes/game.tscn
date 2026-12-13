@@ -109,7 +109,6 @@ horizontal_alignment = 2
 position = Vector2(180, 77)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=492009001]
-zoom = Vector2(0.5, 0.5)
 limit_left = 0
 limit_top = 0
 limit_right = 960

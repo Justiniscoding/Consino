@@ -6,6 +6,6 @@ func _ready() -> void:
 		
 func _process(delta: float) -> void:
 	if Global.playingMainMusic and $AudioStreamPlayer2D.playing == false:
-		$AudioStreamPlayer2D.playing = true
+		$AudioStreamPlayer2D.stream_paused = false
 	elif !Global.playingMainMusic:
-		$AudioStreamPlayer2D.stop()
+		$AudioStreamPlayer2D.stream_paused = true
