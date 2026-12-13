@@ -95,6 +95,25 @@ centered = false
 vframes = 7
 frame = 1
 
+[node name="Heat Thing" type="Sprite2D" parent="UI" unique_id=2021390824]
+texture = ExtResource("2_ldgsr")
+centered = false
+vframes = 7
+frame = 1
+
+[node name="Progress" type="Sprite2D" parent="UI" unique_id=2106160372]
+position = Vector2(31, 7)
+texture = ExtResource("2_ldgsr")
+centered = false
+region_enabled = true
+region_rect = Rect2(31, 367, 159, 9)
+
+[node name="Top" type="Sprite2D" parent="UI" unique_id=375403318]
+texture = ExtResource("2_ldgsr")
+centered = false
+vframes = 7
+frame = 3
+
 [node name="Label" type="Label" parent="UI" unique_id=93236408]
 modulate = Color(1, 1, 1, 0.98039216)
 offset_left = 196.0
@@ -436,7 +455,7 @@ shape = SubResource("CapsuleShape2D_rfjv2")
 vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="SlotMachine2" unique_id=1143577633]
-position = Vector2(1, -20)
+position = Vector2(1, -8)
 
 [node name="SlotMachine3" parent="." unique_id=2135473831 instance=ExtResource("5_wowpa")]
 position = Vector2(550, 234)
@@ -468,4 +487,4 @@ shape = SubResource("CapsuleShape2D_rfjv2")
 vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="SlotMachine4" unique_id=582462362]
-position = Vector2(1, -20)
+position = Vector2(1, -10)

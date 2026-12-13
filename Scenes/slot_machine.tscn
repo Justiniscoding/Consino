@@ -88,7 +88,7 @@ animations = [{
 script = ExtResource("1_0ucjj")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=118091958]
-layer = 10
+layer = 27
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=203155906]
 material = SubResource("ShaderMaterial_33385")
