@@ -5,6 +5,7 @@ var region_max = 159.0
 var played_heat = false
 
 func _ready() -> void:
+	$CanvasLayer.show()
 	Engine.time_scale = 0.0
 	set_process(false)
 	Global.money_changed.connect(func ():
@@ -20,14 +21,14 @@ func _ready() -> void:
 	await $CanvasLayer/Button.pressed
 	Engine.time_scale = 1.0
 	$CanvasLayer.queue_free()
-	DialogManager.load_dialog(["Ahh a new casino to plunder.", 
-	"Looks like I need to go to the different games", "and make some money." , "Hehe, and maybe I will cheat along the way.", "I should use WASD to navigate", "E to interact with everything", "like people and games", "and SPACE to cheat in blackjack.", "Ive got all the tools for the job", "lets just not get caught by security.", "If that does happen, my heat level will go up", "and if it hits eleven Ive gotta be on my toes.", "Lets do this"], load("res://Art/cose up marcellus.png"))
+	DialogManager.load_dialog(["Ahh a new casino to plunder.", "Looks like I need to go to the different games", "and make some money." , "Hehe, and maybe I will cheat along the way.", "I should use WASD to navigate", "E to interact with everything", "like people and games", "and SPACE to cheat in blackjack.", "Ive got all the tools for the job", "lets just not get caught by security.", "If that does happen, my heat level will go up", "and if it hits eleven Ive gotta be on my toes.", "Lets do this"], load("res://Art/cose up marcellus.png"))
 	await DialogManager.dialog_finished
 	set_process(true)
 
 func _process(_delta: float) -> void:
 	if Global.playingMainMusic:
-		if Global.heat == 0:
+		if Global.heat == 0 or Global.chasers == 0:
+			$HeatSong.stream_paused = true
 			if $AudioStreamPlayer2D.stream_paused:
 				$AudioStreamPlayer2D.stream_paused = false
 		else:
@@ -39,14 +40,20 @@ func _process(_delta: float) -> void:
 			$AudioStreamPlayer2D.stream_paused = true
 	else:
 		$AudioStreamPlayer2D.stream_paused = true
+		$HeatSong.stream_paused = true
 	
 	if Global.money >= 10000:
 		$Win.play()
 		DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
-		queue_free()
+
+		get_tree().scene_changed.connect(Global.reset, CONNECT_ONE_SHOT)
+		get_tree().reload_current_scene()
 	elif Global.money <= 0 and Global.can_interact:
 		$Lose.play()
+		set_process(false)
 		DialogManager.load_dialog(["Ohh what am I doing", "I am cheating and I still lose to this casino", "I should pack my bags and get a job."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
+
+		get_tree().scene_changed.connect(Global.reset, CONNECT_ONE_SHOT)
 		get_tree().reload_current_scene()

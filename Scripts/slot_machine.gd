@@ -22,6 +22,8 @@ func _ready() -> void:
 	Global.playingMainMusic = false
 	$Pull.connect("pressed", pull)
 
+	$CanvasLayer/ColorRect.material.set_shader_parameter("intensity", 0.0)
+
 	$Cheat.was_pressed.connect(func ():
 		setGlow(0.2)
 		$Cheat.hide()

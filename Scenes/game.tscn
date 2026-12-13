@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://c4xp0sa2dqpnu" path="res://Art/Con-sino start scene.png" id="16_nnt18"]
 [ext_resource type="AudioStream" uid="uid://o22aidf8cl3r" path="res://Music/LOSE.mp3" id="17_85qyi"]
 [ext_resource type="AudioStream" uid="uid://cfr02veilnje4" path="res://Music/WIN.mp3" id="18_iivbl"]
+[ext_resource type="Texture2D" uid="uid://dxqr8koqgkxph" path="res://Art/WATCH OUT.png" id="19_iivbl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1phco"]
 atlas = ExtResource("4_1phco")
@@ -75,18 +76,18 @@ animations = [{
 }]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4042a"]
-vertices = PackedVector2Array(819, 303.5, 365.5, 269, 595, 265, 632, 265, 818, 277.5, 767, 404.5, 925, 433, 620, 433, 593.5, 422, 675, 404.5, 590, 213, 590, 176, 595, 163, 910, 277.5, 910, 240.5, 925, 142.97656, 911, 303.5, 287, 404.5, 365.5, 421, 337.8125, 434.0078, 173, 411, 195, 404.5, 792, 391, 844, 391, 349.03125, 71, 350.03125, 156.96094, 334, 133, 334, 96, 911, 340.5, 844, 365, 819, 340.5, 792, 365, 767, 367.5, 590, 253, 516, 253, 446, 253, 372, 253, 365.5, 167, 372, 218, 173, 385, 195, 367.5, 144, 372.5, 144, 335.5, 121, 385, 52, 372.5, 365.5, 319, 287, 367.5, 770, 141.97656, 818, 240.5, 217, 99, 217, 73, 242, 96, 242, 133, 142, 133, 165, 99, 242, 161.5, 142, 161.5, 142, 96, 165, 73, 632, 163, 620, 450.9297, 571.03125, 449.9375, 556.5, 422, 144, 310.5, 144, 273.5, 328.5, 269, 593.5, 320, 556.5, 320, 402.5, 319, 402.5, 421, 389, 450.0625, 611, 157, 611, 71, 770, 71, 567.15625, 157, 566.14844, 160.03125, 516, 176, 516, 213, 446, 213, 446, 177, 334, 161.5, 516, 218, 446, 218, 334, 167, 242, 198.5, 142, 198.5, 328.5, 198.5, 570.03125, 541, 389, 541, 338.79688, 449.04688, 35, 433, 121, 411, 35, 71, 52, 335.5, 50, 96, 675, 367.5, 52, 310.5, 52, 273.5, 50, 198.5, 50, 133, 590, 218, 372, 213, 372, 177, 50, 161.5)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8, 9), PackedInt32Array(10, 11, 12, 2), PackedInt32Array(13, 14, 15, 6, 16), PackedInt32Array(17, 18, 19, 20, 21), PackedInt32Array(5, 22, 23, 6), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 6, 23, 29), PackedInt32Array(30, 28, 29, 31), PackedInt32Array(22, 5, 32, 31), PackedInt32Array(33, 2, 1, 34), PackedInt32Array(35, 34, 1), PackedInt32Array(36, 35, 1), PackedInt32Array(36, 1, 37, 38), PackedInt32Array(21, 20, 39, 40), PackedInt32Array(40, 39, 41, 42), PackedInt32Array(41, 39, 43, 44), PackedInt32Array(45, 18, 17, 46), PackedInt32Array(47, 15, 14, 48), PackedInt32Array(49, 50, 51, 52), PackedInt32Array(53, 54, 49, 52, 55, 56), PackedInt32Array(54, 53, 57, 58), PackedInt32Array(47, 48, 4, 3, 59), PackedInt32Array(8, 7, 60, 61, 62), PackedInt32Array(63, 64, 65, 1, 0, 66, 67, 68), PackedInt32Array(69, 67, 62, 70), PackedInt32Array(67, 69, 68), PackedInt32Array(71, 72, 73, 47, 59), PackedInt32Array(71, 59, 12, 74), PackedInt32Array(74, 12, 11, 75), PackedInt32Array(75, 11, 76, 25), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(25, 76, 79, 37, 80), PackedInt32Array(81, 34, 35, 82), PackedInt32Array(37, 83, 80), PackedInt32Array(55, 84, 85, 56), PackedInt32Array(84, 86, 65), PackedInt32Array(61, 87, 88, 70, 62), PackedInt32Array(18, 69, 70, 89, 19), PackedInt32Array(20, 19, 90, 91), PackedInt32Array(44, 43, 91, 90), PackedInt32Array(44, 90, 92, 93), PackedInt32Array(24, 27, 51, 50), PackedInt32Array(52, 26, 25, 80, 55), PackedInt32Array(92, 24, 50, 58), PackedInt32Array(92, 58, 57, 94), PackedInt32Array(0, 30, 31, 32, 95, 66), PackedInt32Array(85, 84, 65), PackedInt32Array(9, 8, 66, 95), PackedInt32Array(63, 68, 45), PackedInt32Array(63, 45, 46, 40, 42), PackedInt32Array(96, 63, 42, 93), PackedInt32Array(96, 93, 92), PackedInt32Array(97, 96, 92, 98), PackedInt32Array(92, 94, 99), PackedInt32Array(2, 33, 100), PackedInt32Array(10, 2, 100), PackedInt32Array(77, 10, 100, 81), PackedInt32Array(78, 77, 81, 82), PackedInt32Array(101, 78, 82, 38), PackedInt32Array(101, 38, 37), PackedInt32Array(102, 101, 37), PackedInt32Array(79, 102, 37), PackedInt32Array(99, 53, 56, 103), PackedInt32Array(97, 98, 85, 65, 64), PackedInt32Array(92, 99, 103), PackedInt32Array(92, 103, 98), PackedInt32Array(0, 4, 13, 16), PackedInt32Array(16, 6, 28)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(32, 68, 32, 436, 335, 437, 336, 452, 386, 453, 386, 544, 573, 544, 574, 453, 623, 454, 623, 436, 928, 436, 928, 140, 773, 139, 773, 68, 608, 68, 608, 154, 565, 154, 564, 157, 353, 154, 352, 68)])
+vertices = PackedVector2Array(331.5, 98.5, 244.5, 98.5, 214.5, 96.5, 214.5, 75.5, 351.5078, 68.5, 927.47656, 338.52344, 927.5, 337.85938, 927.5, 435.5, 32.5, 435.5, 32.5, 370.8828, 32.523438, 371.52344, 32.5, 338.5, 32.5, 304.85938, 32.523438, 305.5, 32.5, 272.53125, 32.5, 196.88281, 32.523438, 197.52344, 32.5, 164.50781, 32.5, 130.88281, 32.523438, 131.52344, 622.5, 435.5, 591, 419.5, 591.5, 415.5, 677.5, 402, 764.5, 402, 794.5, 388.5, 841.5, 388.5, 907.5, 275, 927.5, 140.49219, 927.5, 304.5, 906.52344, 304.5, 907.5, 243, 331.5, 164, 331.5, 130.5, 352.5078, 154.5, 343.03906, 169.5, 841.5, 367.5, 908.5, 338, 764.5, 370, 794.5, 367.5, 772.5, 139.5, 820.5, 243, 170.5, 404.8672, 197.5, 401.6797, 197.5, 402, 170.5, 408.5, 820.5, 275, 629.5, 264.5, 629.5, 171.5, 908.5, 337.60938, 821.5, 338, 52.5, 164, 52.5, 165.46875, 52.5, 98.5, 52.5, 99.46875, 32.5, 98.50781, 32.5, 68.5, 367.5, 322.5, 284.5, 370, 200.4375, 370, 200.52344, 367.4922, 331, 266.5, 363.5, 266.5, 368, 321.5, 821.5, 306, 906.46875, 306, 139.5, 164, 53.023438, 130.5, 139.5, 130.5, 141.5, 368.9297, 141.5, 338, 622.5, 453.47656, 573.5078, 452.4922, 559, 419.5, 597.5, 171.5, 597.5, 181.50781, 587.5, 181.36719, 587.5, 178.5, 400, 418.5, 559, 322.5, 386.5, 452.5078, 400, 321.5, 444.5, 255.5, 518.5, 255.5, 597.5, 264.5, 54.5, 338.5, 54.5, 338, 608.5, 154.5, 608.5, 68.5, 772.5, 68.5, 518.5, 178.5, 444.5, 181.52344, 363.5, 173.5, 363, 173.5, 363, 169.5, 141.5, 308, 141.5, 276, 244.5, 196, 331, 196, 363.5, 255.5, 597.5, 255.5, 368, 322.5, 335.46875, 436.5, 367.5, 415.5, 368, 415.5, 368, 418.5, 336.46094, 451.5, 591, 415.5, 572.5078, 543.5, 386.5, 543.5, 55.5, 370.47656, 55.5, 369.9922, 118.49219, 369.9922, 122.546875, 410.5625, 54.5, 305.5, 54.5, 308, 55.5, 276, 55.5, 274.53906, 139.5, 196, 53.5, 196.47656, 53.5, 196, 443.5, 181.46875, 443.5, 179.5, 167.5, 96.5, 244.5, 130.5, 139.5, 98.5, 677.5, 370, 591.5, 322.5, 139.95313, 408.5, 284.5, 402, 331.5, 167.32813, 376.70313, 179, 363.5, 174.86719, 167.5, 75.5, 390.02344, 179.5, 244.5, 164)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7), PackedInt32Array(8, 9, 10), PackedInt32Array(11, 12, 13), PackedInt32Array(14, 15, 16), PackedInt32Array(17, 18, 19), PackedInt32Array(7, 20, 21, 22, 23, 24), PackedInt32Array(24, 25, 26, 7), PackedInt32Array(27, 28, 29, 30), PackedInt32Array(28, 27, 31), PackedInt32Array(32, 33, 4, 34, 35), PackedInt32Array(4, 33, 0), PackedInt32Array(5, 7, 26, 36, 37), PackedInt32Array(25, 24, 38, 39), PackedInt32Array(40, 28, 31, 41), PackedInt32Array(42, 43, 44, 45), PackedInt32Array(40, 41, 46, 47, 48), PackedInt32Array(37, 49, 5), PackedInt32Array(50, 37, 36, 39), PackedInt32Array(51, 52, 17, 19), PackedInt32Array(53, 54, 55, 56), PackedInt32Array(57, 58, 59, 60, 61, 62, 63), PackedInt32Array(64, 46, 27, 30, 65), PackedInt32Array(66, 51, 19, 67, 68), PackedInt32Array(60, 69, 70), PackedInt32Array(21, 20, 71, 72, 73), PackedInt32Array(74, 75, 76, 77), PackedInt32Array(78, 79, 73, 80), PackedInt32Array(79, 78, 81, 82, 83, 84), PackedInt32Array(85, 11, 13, 86), PackedInt32Array(87, 88, 89, 40, 48), PackedInt32Array(87, 48, 74, 34), PackedInt32Array(34, 74, 77, 90), PackedInt32Array(90, 83, 82, 91), PackedInt32Array(92, 93, 94), PackedInt32Array(95, 96, 97, 98, 61, 60), PackedInt32Array(63, 62, 99, 82, 81), PackedInt32Array(83, 100, 84), PackedInt32Array(63, 101, 57), PackedInt32Array(102, 103, 104, 105, 106), PackedInt32Array(21, 107, 22), PackedInt32Array(72, 108, 109, 80, 73), PackedInt32Array(105, 78, 80, 106), PackedInt32Array(110, 111, 112, 113), PackedInt32Array(13, 114, 115), PackedInt32Array(86, 13, 115, 70), PackedInt32Array(70, 115, 95), PackedInt32Array(96, 116, 117, 118, 97), PackedInt32Array(119, 120, 118, 117), PackedInt32Array(8, 10, 110, 113), PackedInt32Array(14, 16, 119, 117), PackedInt32Array(91, 121, 122, 90), PackedInt32Array(123, 2, 1, 124, 68, 125), PackedInt32Array(84, 47, 46, 64, 50, 39, 38, 126, 127), PackedInt32Array(102, 8, 113, 128, 45), PackedInt32Array(102, 45, 44, 129, 103), PackedInt32Array(35, 130, 32), PackedInt32Array(131, 132, 92), PackedInt32Array(56, 4, 3, 133), PackedInt32Array(125, 53, 56, 133, 123), PackedInt32Array(57, 103, 129, 58), PackedInt32Array(34, 90, 122, 134, 131, 94), PackedInt32Array(60, 70, 95), PackedInt32Array(131, 92, 94), PackedInt32Array(34, 94, 35), PackedInt32Array(124, 33, 32, 135), PackedInt32Array(68, 124, 135, 66), PackedInt32Array(66, 135, 97, 118), PackedInt32Array(127, 79, 84), PackedInt32Array(22, 127, 126, 23)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(32, 68, 32, 436, 335, 437, 336, 452, 386, 453, 386, 544, 573, 544, 574, 453, 623, 454, 623, 436, 928, 436, 928, 140, 773, 139, 773, 68, 608, 68, 608, 154, 565, 154, 563, 154, 353, 154, 352, 68)])
 parsed_geometry_type = 1
 source_geometry_group_name = &""
-agent_radius = 3.0
+agent_radius = 0.5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5hf"]
 size = Vector2(86, 31)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gab54"]
-size = Vector2(31, 96)
+size = Vector2(31, 92)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7umv1"]
 size = Vector2(46, 20)
@@ -223,6 +224,11 @@ text = "0"
 sprite_frames = SubResource("SpriteFrames_xs5hf")
 centered = false
 
+[node name="Watch out" type="Sprite2D" parent="UI" unique_id=1972547841]
+visible = false
+texture = ExtResource("19_iivbl")
+centered = false
+
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
 position = Vector2(479, 496)
 
@@ -249,193 +255,254 @@ color = Color(0, 0, 0, 0.627451)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1610002244]
 position = Vector2(95, 103)
 build_mode = 1
-polygon = PackedVector2Array(-62, -42, -63, -42, -63, 327, 241, 327, 241, 343, 290, 343, 291, 343, 291, 435, 479, 435, 479, 344, 529, 344, 529, 327, 833, 327, 833, 30, 678, 30, 678, -42, 610, -42, 610, -40, 588, -40, 588, -42, 513, -42, 513, 44, 470, 44, 470, 46, 448, 46, 448, 44, 428, 44, 428, 47, 425, 47, 425, 48, 415, 48, 415, 47, 412, 47, 412, 44, 358, 44, 358, 47, 355, 47, 355, 48, 345, 48, 345, 47, 342, 47, 342, 44, 322, 44, 322, 46, 300, 46, 300, 44, 257, 44, 257, -42, 181, -42, 181, -40, 153, -40, 153, -41, 153, -43, 33, -42, 33, -40, 11, -40, 11, -42)
+polygon = PackedVector2Array(-61, -40, -63, -40, -63, 327, 241, 327, 241, 343, 290, 343, 291, 343, 291, 435, 479, 435, 479, 344, 529, 344, 529, 327, 833, 327, 833, 30, 678, 30, 678, -42, 610, -42, 610, -40, 588, -40, 588, -42, 513, -42, 513, 46, 257, 46, 257, -42, 181, -42, 181, -40, 153, -40, 153, -41, 151, -40, 35, -40, 33, -40, 11, -40, 8, -40)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=336231994]
 position = Vector2(0, -5)
 navigation_polygon = SubResource("NavigationPolygon_4042a")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D" unique_id=2022009373]
+[node name="StaticBody2D2" type="StaticBody2D" parent="NavigationRegion2D" unique_id=2022009373]
 position = Vector2(95, 110)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1000948037]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=600382624]
+position = Vector2(313, 98)
+vertices = PackedVector2Array(-45, -29, 36, -26, 36, 47, -45, 47)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D4" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=2100794395]
+position = Vector2(313, 98)
+vertices = PackedVector2Array(-376, -43, -355, -42, -355, -12, -375, -11)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D5" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=806833131]
+position = Vector2(313, 32)
+vertices = PackedVector2Array(-376, -43, -355, -42, -355, -12, -375, -11)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D6" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1873094444]
+position = Vector2(313, 206)
+vertices = PackedVector2Array(-376, -43, -353, -41, -353, -11, -375, -11)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D7" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1510400862]
+position = Vector2(313, 272)
+vertices = PackedVector2Array(-376, -43, -353, -43, -353, -12, -375, -11)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D8" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=798363857]
+position = Vector2(449, 312)
+vertices = PackedVector2Array(-425, -52, -344, -54, -345, -21, -421, -12)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D2" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1494312571]
+position = Vector2(457, 98)
+vertices = PackedVector2Array(-33, -27, 45, -26, 45, 47, -33, 47)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1000948037]
 position = Vector2(1, 4.5)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1830287460]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1830287460]
 position = Vector2(1, 70)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=194575413]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=194575413]
 position = Vector2(193, 4.5)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=940206032]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=940206032]
 position = Vector2(193, 70)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=252981844]
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=252981844]
 position = Vector2(3, 182)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1596905927]
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1596905927]
 position = Vector2(3, 244)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=699258842]
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=699258842]
 position = Vector2(146, 276)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D8" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1733190833]
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1733190833]
 position = Vector2(626, 276)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D9" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1797532867]
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1797532867]
 position = Vector2(770, 212)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D10" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1316720211]
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1316720211]
 position = Vector2(769, 149)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D11" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=760391073]
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=760391073]
 position = Vector2(252.5, 110)
 shape = SubResource("RectangleShape2D_gab54")
 
-[node name="CollisionShape2D12" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1860933993]
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1860933993]
 position = Vector2(288.5, 259)
 shape = SubResource("RectangleShape2D_gab54")
 
-[node name="CollisionShape2D13" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=242491574]
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=242491574]
 position = Vector2(480.5, 259)
 shape = SubResource("RectangleShape2D_gab54")
 
-[node name="CollisionShape2D14" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1145105834]
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1145105834]
 position = Vector2(518.5, 108)
 shape = SubResource("RectangleShape2D_gab54")
 
-[node name="CollisionShape2D15" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=900130799]
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=900130799]
 position = Vector2(96, -24)
 shape = SubResource("RectangleShape2D_7umv1")
 
-[node name="CollisionShape2D16" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=916941251]
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=916941251]
 position = Vector2(723, 268)
 shape = SubResource("RectangleShape2D_7umv1")
 
-[node name="CollisionShape2D17" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=320380862]
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=320380862]
 position = Vector2(52, 288)
 shape = SubResource("RectangleShape2D_7umv1")
 
-[node name="CollisionShape2D18" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=894724054]
+[node name="CollisionShape2D18" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=894724054]
 position = Vector2(314, 90)
 shape = SubResource("RectangleShape2D_gblus")
 
-[node name="CollisionShape2D19" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1989883406]
+[node name="CollisionShape2D19" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1989883406]
 position = Vector2(314, 130)
 shape = SubResource("RectangleShape2D_gblus")
 
-[node name="CollisionShape2D20" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1312002946]
+[node name="CollisionShape2D20" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1312002946]
 position = Vector2(458, 130)
 shape = SubResource("RectangleShape2D_gblus")
 
-[node name="CollisionShape2D21" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1810134392]
+[node name="CollisionShape2D21" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1810134392]
 position = Vector2(458, 90)
 shape = SubResource("RectangleShape2D_gblus")
 
-[node name="CollisionShape2D22" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=11715405]
+[node name="CollisionShape2D22" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=11715405]
 position = Vector2(1, 4.5)
 shape = SubResource("RectangleShape2D_1phco")
 
-[node name="CollisionShape2D23" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=381416461]
+[node name="CollisionShape2D23" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=381416461]
 position = Vector2(1, 70)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D24" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=2144026368]
+[node name="CollisionShape2D24" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=2144026368]
 position = Vector2(193, 4.5)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D25" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=157782649]
+[node name="CollisionShape2D25" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=157782649]
 position = Vector2(193, 70)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D26" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=2010671496]
+[node name="CollisionShape2D26" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=2010671496]
 position = Vector2(3, 182)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D27" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=134220075]
+[node name="CollisionShape2D27" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=134220075]
 position = Vector2(3, 244)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D28" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1684905104]
+[node name="CollisionShape2D28" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1684905104]
 position = Vector2(146, 276)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D29" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=221617464]
+[node name="CollisionShape2D29" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=221617464]
 position = Vector2(626, 276)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D30" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1001654327]
+[node name="CollisionShape2D30" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1001654327]
 position = Vector2(770, 212)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D31" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=509025383]
+[node name="CollisionShape2D31" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=509025383]
 position = Vector2(769, 149)
 shape = SubResource("RectangleShape2D_xs5hf")
 
-[node name="CollisionShape2D32" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1639077382]
+[node name="CollisionShape2D32" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1639077382]
 position = Vector2(252, 108)
 shape = SubResource("RectangleShape2D_nb51f")
 
-[node name="CollisionShape2D33" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=16757725]
+[node name="CollisionShape2D33" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=16757725]
 position = Vector2(289, 260)
 shape = SubResource("RectangleShape2D_nnt18")
 
-[node name="CollisionShape2D34" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1961138558]
+[node name="CollisionShape2D34" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1961138558]
 position = Vector2(480, 261)
 shape = SubResource("RectangleShape2D_ewbju")
 
-[node name="CollisionShape2D35" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=67400440]
-position = Vector2(518.5, 104)
+[node name="CollisionShape2D35" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=67400440]
+position = Vector2(518.5, 108)
 shape = SubResource("RectangleShape2D_gab54")
 
-[node name="CollisionShape2D36" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=853547265]
+[node name="CollisionShape2D36" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=853547265]
 position = Vector2(96, -24)
 shape = SubResource("RectangleShape2D_7umv1")
 
-[node name="CollisionShape2D37" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=303227657]
+[node name="CollisionShape2D37" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=303227657]
 position = Vector2(723, 268)
 shape = SubResource("RectangleShape2D_7umv1")
 
-[node name="CollisionShape2D38" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=140076003]
+[node name="CollisionShape2D38" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=140076003]
 position = Vector2(52, 288)
 shape = SubResource("RectangleShape2D_7umv1")
 
-[node name="CollisionShape2D39" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1379610225]
+[node name="CollisionShape2D39" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1379610225]
 position = Vector2(314, 85)
 shape = SubResource("RectangleShape2D_85qyi")
 
-[node name="CollisionShape2D40" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=51279459]
+[node name="CollisionShape2D40" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=51279459]
 position = Vector2(314, 125.5)
 shape = SubResource("RectangleShape2D_gblus")
 
-[node name="CollisionShape2D41" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1293535552]
+[node name="CollisionShape2D41" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1293535552]
 position = Vector2(458, 125.5)
 shape = SubResource("RectangleShape2D_iivbl")
 
-[node name="CollisionShape2D42" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=179193966]
+[node name="CollisionShape2D42" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=179193966]
 position = Vector2(458, 84.5)
 shape = SubResource("RectangleShape2D_7nbq1")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="NavigationRegion2D" unique_id=1816755320]
-position = Vector2(95, 110)
+[node name="NavigationObstacle2D3" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=392142555]
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D9" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=609226308]
+position = Vector2(0, 62)
+vertices = PackedVector2Array(812, 133, 833, 133, 832, 166, 811, 165)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D10" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=2103769779]
+position = Vector2(-4, 3)
+vertices = PackedVector2Array(236, 54, 268, 60, 236, 60)
+affect_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="NavigationObstacle2D11" type="NavigationObstacle2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1835991616]
+position = Vector2(28, 14)
+vertices = PackedVector2Array(236, 50, 268, 60, 236, 60)
+affect_navigation_mesh = true
+avoidance_enabled = false
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1313823226]
 
 [node name="Marker2D" type="Marker2D" parent="Waypoints" unique_id=1129382239 groups=["npc_markers"]]
-position = Vector2(65, 130)
+position = Vector2(65, 129)
 
 [node name="Marker2D2" type="Marker2D" parent="Waypoints" unique_id=2061477796 groups=["npc_markers"]]
-position = Vector2(529, 247)
+position = Vector2(529, 248)
 
 [node name="Marker2D3" type="Marker2D" parent="Waypoints" unique_id=2065902860 groups=["npc_markers"]]
 position = Vector2(908, 140)
@@ -564,7 +631,19 @@ position = Vector2(62, 381)
 position = Vector2(124, 209)
 
 [node name="Marker2D45" type="Marker2D" parent="Waypoints" unique_id=10811351 groups=["npc_markers"]]
-position = Vector2(257, 208)
+position = Vector2(235, 113)
+
+[node name="Marker2D54" type="Marker2D" parent="Waypoints" unique_id=1941856678 groups=["npc_markers"]]
+position = Vector2(227, 153)
+
+[node name="Marker2D55" type="Marker2D" parent="Waypoints" unique_id=1047454376 groups=["npc_markers"]]
+position = Vector2(259, 201)
+
+[node name="Marker2D56" type="Marker2D" parent="Waypoints" unique_id=1922310331 groups=["npc_markers"]]
+position = Vector2(63, 207)
+
+[node name="Marker2D57" type="Marker2D" parent="Waypoints" unique_id=394405874 groups=["npc_markers"]]
+position = Vector2(151, 119)
 
 [node name="Marker2D46" type="Marker2D" parent="Waypoints" unique_id=517520867 groups=["npc_markers"]]
 position = Vector2(288, 208)
@@ -617,7 +696,17 @@ position = Vector2(311, 319)
 position = Vector2(211, 303)
 
 [node name="Security1" parent="." unique_id=1172454041 instance=ExtResource("7_1l0tm")]
-position = Vector2(299, 263)
+position = Vector2(387, 263)
+npcNUM = 1
+is_security = true
+
+[node name="Security2" parent="." unique_id=1998046951 instance=ExtResource("7_1l0tm")]
+position = Vector2(683, 207)
+npcNUM = 1
+is_security = true
+
+[node name="Security3" parent="." unique_id=574581644 instance=ExtResource("7_1l0tm")]
+position = Vector2(779, 335)
 npcNUM = 1
 is_security = true
 
@@ -629,9 +718,6 @@ text = "E FOR BLACKJACK"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BlackJack" unique_id=119282848]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="BlackJack" unique_id=322626773]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="BlackJack" unique_id=1915719167]
 position = Vector2(1, -4)
@@ -645,9 +731,6 @@ text = "E FOR BLACKJACK"
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="BlackJack2" unique_id=1223979319]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="BlackJack2" unique_id=1023908978]
 position = Vector2(1, -4)
 
@@ -659,9 +742,6 @@ text = "E FOR BLACKJACK"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BlackJack3" unique_id=77777259]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="BlackJack3" unique_id=529070933]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="BlackJack3" unique_id=909927489]
 position = Vector2(1, -4)
@@ -675,9 +755,6 @@ text = "E FOR BLACKJACK"
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="BlackJack4" unique_id=234682107]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="BlackJack4" unique_id=2085211839]
 position = Vector2(1, -4)
 
@@ -689,9 +766,6 @@ text = "E FOR HIGHER OR LOWER"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HigherLower" unique_id=610974009]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="HigherLower" unique_id=1895984965]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="HigherLower" unique_id=1566542202]
 position = Vector2(1, -4)
@@ -705,9 +779,6 @@ text = "E FOR HIGHER OR LOWER"
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="HigherLower2" unique_id=1691894087]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="HigherLower2" unique_id=335959914]
 position = Vector2(1, -4)
 
@@ -719,9 +790,6 @@ text = "E FOR HIGHER OR LOWER"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HigherLower3" unique_id=1116990739]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="HigherLower3" unique_id=558505359]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="HigherLower3" unique_id=823793820]
 position = Vector2(1, -4)
@@ -735,9 +803,6 @@ text = "E FOR POKER"
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Poker" unique_id=2074983173]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="Poker" unique_id=1497022500]
 position = Vector2(1, -4)
 
@@ -750,9 +815,6 @@ text = "E FOR POKER"
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Poker2" unique_id=1920464628]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="Poker2" unique_id=478374030]
 position = Vector2(1, -4)
 
@@ -764,9 +826,6 @@ text = "E FOR POKER"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Poker3" unique_id=1581300422]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1phco")
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Poker3" unique_id=31152133]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="Poker3" unique_id=1765924762]
 position = Vector2(1, -4)
@@ -781,9 +840,6 @@ position = Vector2(1, 5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_rfjv2")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine1" unique_id=893395420]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="SlotMachine1" unique_id=1108780449]
 position = Vector2(1, -20)
 
@@ -796,9 +852,6 @@ text = "E FOR SLOT MACHINE"
 position = Vector2(1, 14)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_rfjv2")
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine2" unique_id=1604304578]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="SlotMachine2" unique_id=1143577633]
 position = Vector2(1, -8)
@@ -813,9 +866,6 @@ position = Vector2(1, 5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_rfjv2")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine3" unique_id=2119020290]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="SlotMachine3" unique_id=1646678696]
 position = Vector2(1, -20)
 
@@ -829,24 +879,15 @@ position = Vector2(1, 14)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_rfjv2")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine4" unique_id=305280195]
-vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
-
 [node name="Control" type="Marker2D" parent="SlotMachine4" unique_id=582462362]
 position = Vector2(1, -10)
-
-[node name="NavigationRegion2D2" type="NavigationRegion2D" parent="." unique_id=790890525]
-visible = false
-position = Vector2(0, -5)
-navigation_polygon = SubResource("NavigationPolygon_4042a")
-
-[node name="Waypoints2" type="Node2D" parent="." unique_id=585687135]
 
 [node name="HeatSong" type="AudioStreamPlayer2D" parent="." unique_id=1918627913]
 stream = ExtResource("15_nb51f")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=109479312]
 layer = 9999
+visible = false
 
 [node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer" unique_id=278905732]
 texture = ExtResource("2_1phco")
@@ -856,19 +897,6 @@ vframes = 4
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1281150340]
 texture = ExtResource("16_nnt18")
 centered = false
-vframes = 3
-
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=2112309352]
-texture = ExtResource("16_nnt18")
-centered = false
-vframes = 3
-frame = 1
-
-[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer" unique_id=642255408]
-texture = ExtResource("16_nnt18")
-centered = false
-vframes = 3
-frame = 2
 
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=1736617291]
 offset_left = 135.0

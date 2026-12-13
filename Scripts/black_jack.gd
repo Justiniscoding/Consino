@@ -74,6 +74,7 @@ func initDeck() -> void:
 			add_child(card)
 
 func _ready() -> void:
+	$CanvasLayer/ColorRect.material.set_shader_parameter("intensity", 0.0)
 	initDeck()
 	set_physics_process(false)
 	$Bet.bet.connect(on_bet)

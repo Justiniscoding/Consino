@@ -142,6 +142,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=988398546]
+position = Vector2(0, -16)
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1937648532]

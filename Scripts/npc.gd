@@ -8,7 +8,7 @@ var velocity = Vector2.ZERO
 var turnSpeed := 4.0
 
 var sentences1 = [["Contact gambling anonymous if you are having issues"], ["What are you looking at"]]
-var sentences2 = [["AHHH You look shady, get away from me"], ["Im hitting it big tonight"],["Can I get some money"],["GO AWAY, I'm on a winning streak", "Unless you have money for me..."]]
+var sentences2 = [["AHHH You look shady, get away from me"], ["Im hitting it big tonight"],["Can I get some money"],["GO AWAY, Im on a winning streak", "Unless you have money for me..."]]
 var sentences3 = [["Ohh hey, how are you?"]]
 var npc = preload("res://Scenes/npc.tscn")
 
@@ -34,6 +34,7 @@ func _ready() -> void:
 
 	if is_security:
 		speed = 65
+		$NavigationAgent2D.avoidance_priority = 1.0
 
 	navAgent.navigation_finished.connect(hasArrived)
 	navAgent.velocity_computed.connect(onVelocityComputed)
@@ -52,7 +53,6 @@ func interaction() -> void:
 	elif npcNUM == 3:
 		closeUp = "res://Art/char close casino owner.png"
 		sentence = sentences3.pick_random()
-		
 		
 
 	DialogManager.load_dialog(sentence, load(closeUp))
@@ -134,19 +134,26 @@ func _physics_process(_delta: float) -> void:
 		if $Chasing.has_overlapping_bodies():
 			for body in $Chasing.get_overlapping_bodies():
 				var random = randf()
-				if body.name == "Player" and (is_chasing or (random < (Global.heat / 300.0) or Global.heat == 11)):
-					navAgent.target_position = body.position
+				if body.name == "Player" and (is_chasing or (random < (Global.heat / 300.0) or Global.heat == 11 or Global.chasers > 0)):
+					navAgent.target_position = body.position + Vector2(0, 15.0)
 					saw_player = true
 					isWaiting = false
-					is_chasing = true
+
+					if not is_chasing:
+						is_chasing = true
+						$NavigationAgent2D.time_horizon_agents = 0.01
+						$Chase.show()
+						Global.chasers += 1
 					
-					if (position - body.position).length() < 30.0:
+					if (position - body.position - Vector2(0, 15.0)).length() < 15.0 and not Global.playing_game:
 						close_timer += _delta
-						if close_timer >= 0.5:
+						if close_timer >= 0.2:
 							body.set_physics_process(false)
-							DialogManager.load_dialog(["WHAT ARE YOU DOING, GET OUT OF HERE"], load("res://Art/Char cLose up security.png"))
-							await DialogManager.dialog_finished
-							get_tree().reload_current_scene()
+							if not DialogManager.showing_dialog:
+								DialogManager.load_dialog(["WHAT ARE YOU DOING, GET OUT OF HERE"], load("res://Art/Char cLose up security.png"))
+								await DialogManager.dialog_finished
+								get_tree().scene_changed.connect(Global.reset, CONNECT_ONE_SHOT)
+								get_tree().reload_current_scene()
 					else:
 						close_timer = 0
 
@@ -175,7 +182,12 @@ func _physics_process(_delta: float) -> void:
 
 						get_parent().add_child(new_gaurd)
 
-						navAgent.target_position = body.position
+						navAgent.target_position = body.position + Vector2(0, 15.0)
+
+						if not is_chasing:
+							$NavigationAgent2D.time_horizon_agents = 0.01
+							Global.chasers += 1
+							$Chase.show()
 						is_chasing = true
 
 		if did_cheat == false:
@@ -184,7 +196,11 @@ func _physics_process(_delta: float) -> void:
 	if not saw_player:
 		lost_player += _delta
 
-		if lost_player > 1.0:
+		if lost_player > 1.0 and is_chasing:
+			Global.chasers -= 1
+			$NavigationAgent2D.time_horizon_agents = 0.35
 			is_chasing = false
+			$Chase.hide()
+			close_timer = 0
 	else:
 		lost_player = 0

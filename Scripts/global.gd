@@ -11,10 +11,21 @@ var possibleMarkers
 var playingMainMusic = true
 
 var cheating = false
+var playing_game = false
 
 var heat = 0
 
+var chasers = 0
+
 signal new_heat(amount: int)
+
+func reset() -> void:
+	heat = 0
+	money = 500
+	_ready()
+	playingMainMusic = true
+	cheating = false
+	can_interact = true
 
 func _ready() -> void:
 	possibleMarkers = get_tree().get_nodes_in_group("npc_markers")

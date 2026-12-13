@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cv04xexk0yc42" path="res://Scripts/npc.gd" id="1_xxsvc"]
 [ext_resource type="Texture2D" uid="uid://dkkvimsdtx700" path="res://Art/CHAR SPRITES-sheet.png" id="2_xxsvc"]
 [ext_resource type="AudioStream" uid="uid://o22aidf8cl3r" path="res://Music/LOSE.mp3" id="3_g6unj"]
+[ext_resource type="Texture2D" uid="uid://cfmolfple72om" path="res://Art/CHASE MARKER.png" id="4_h1ryf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g6unj"]
 radius = 21.023796
@@ -417,16 +418,20 @@ script = ExtResource("1_xxsvc")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=577446927]
 avoidance_enabled = true
-radius = 20.0
-time_horizon_agents = 2.0
+radius = 5.0
+time_horizon_agents = 0.25
+time_horizon_obstacles = 0.01
+avoidance_priority = 0.1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=535386771]
+visible = false
+position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_g6unj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1506424823]
-position = Vector2(0, -2)
+position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_4042a")
-animation = &"WALKDOWN3"
+animation = &"WALKLEFT1"
 
 [node name="Chasing" type="Area2D" parent="." unique_id=2005423495]
 visible = false
@@ -441,7 +446,16 @@ visible = false
 shape = SubResource("CircleShape2D_h1ryf")
 
 [node name="Lose" type="AudioStreamPlayer2D" parent="." unique_id=1016210621]
+position = Vector2(0, -14)
 stream = ExtResource("3_g6unj")
+
+[node name="Chase" type="Sprite2D" parent="." unique_id=532882896]
+visible = false
+position = Vector2(0, -29)
+texture = ExtResource("4_h1ryf")
+
+[node name="Control" type="Marker2D" parent="." unique_id=1203492074]
+position = Vector2(0, -22)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="body_exited"]

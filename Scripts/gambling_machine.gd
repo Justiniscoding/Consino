@@ -14,7 +14,10 @@ func _ready() -> void:
 
 	ui_node = get_tree().current_scene.get_node("Machine UI")
 
-	Global.close_game.connect(exited)
+	Global.close_game.connect(func():
+		exited()
+		get_tree().current_scene.get_node("UI/Watch out").modulate.a = 1.0
+		get_tree().current_scene.get_node("UI/Watch out").show())
 
 func interaction() -> void:
 	if ui_node.has_node(str(name)):
@@ -38,6 +41,7 @@ func interaction() -> void:
 	machine_tween.parallel().tween_property(get_tree().current_scene.get_node("UI/Top Bar"), "position:y", -33, 0.2)
 
 	Global.quick_tween(scene, "position:y", 0, 0.2)
+	Global.playing_game = true
 
 	machine_tween.play()
 
@@ -62,6 +66,12 @@ func exited() -> void:
 		# 	Global.playingMainMusic = true)
 		scene.queue_free()
 		Engine.time_scale = 1.0
-		Global.playingMainMusic = true)
+		Global.playing_game = false
+		Global.playingMainMusic = true
+		if get_tree().current_scene.get_node("UI/Watch out").visible:
+			await get_tree().create_timer(1).timeout
+			await Global.quick_tween(get_tree().current_scene.get_node("UI/Watch out"), "modulate:a", 0.0, 0.3).finished
+			get_tree().current_scene.get_node("UI/Watch out").hide()
+			get_tree().current_scene.get_node("UI/Watch out").modulate.a = 1.0)
 
 	machine_tween.play()

@@ -377,6 +377,8 @@ position = Vector2(405, 74)
 [node name="Node2D" type="Node2D" parent="." unique_id=273389141]
 visible = false
 top_level = true
+z_index = 4096
+z_as_relative = false
 
 [node name="Area2D2" type="Area2D" parent="Node2D" unique_id=2035048089]
 
