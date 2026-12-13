@@ -9,8 +9,22 @@ var rand_time = 0.5 - randf()
 
 var shake_tween: Tween
 
+func setGlow(amount: float) -> void:
+	var current = $CanvasLayer/ColorRect.material.get_shader_parameter("intensity")
+	var tween = create_tween()
+	tween.tween_method(
+		func(v): $CanvasLayer/ColorRect.material.set_shader_parameter("intensity", v),
+		current, amount, 0.4)
+
 func _ready() -> void:
 	$Pull.connect("pressed", pull)
+
+	$Cheat.was_pressed.connect(func ():
+		if is_spinning:
+			setGlow(0.5)
+			# $AudioStreamPlayer2D.pitch_scale = 0.75
+			Global.quick_tween($AudioStreamPlayer2D, "pitch_scale", 0.5, 0.5)
+			Engine.time_scale = 0.5)
 
 func calculate_win() -> void:
 	var icons = []

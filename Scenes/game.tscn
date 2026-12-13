@@ -52,7 +52,7 @@ radius = 28.000008
 height = 114.00001
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rfjv2"]
-radius = 28.000008
+radius = 22.0
 height = 100.0
 
 [node name="Game" type="Node2D" unique_id=1379867042]
@@ -412,7 +412,7 @@ machine_scene = ExtResource("6_i6g32")
 text = "E FOR SLOT MACHINE"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SlotMachine1" unique_id=1492243514]
-position = Vector2(1, 6)
+position = Vector2(1, 5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_rfjv2")
 
@@ -420,4 +420,52 @@ shape = SubResource("CapsuleShape2D_rfjv2")
 vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="SlotMachine1" unique_id=1108780449]
+position = Vector2(1, -20)
+
+[node name="SlotMachine2" parent="." unique_id=1929544666 instance=ExtResource("5_wowpa")]
+position = Vector2(408, 179)
+machine_scene = ExtResource("6_i6g32")
+text = "E FOR SLOT MACHINE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlotMachine2" unique_id=1058465930]
+position = Vector2(1, 14)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_rfjv2")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine2" unique_id=1604304578]
+vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
+
+[node name="Control" type="Marker2D" parent="SlotMachine2" unique_id=1143577633]
+position = Vector2(1, -20)
+
+[node name="SlotMachine3" parent="." unique_id=2135473831 instance=ExtResource("5_wowpa")]
+position = Vector2(550, 234)
+machine_scene = ExtResource("6_i6g32")
+text = "E FOR SLOT MACHINE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlotMachine3" unique_id=1122374347]
+position = Vector2(1, 5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_rfjv2")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine3" unique_id=2119020290]
+vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
+
+[node name="Control" type="Marker2D" parent="SlotMachine3" unique_id=1646678696]
+position = Vector2(1, -20)
+
+[node name="SlotMachine4" parent="." unique_id=1504658264 instance=ExtResource("5_wowpa")]
+position = Vector2(550, 179)
+machine_scene = ExtResource("6_i6g32")
+text = "E FOR SLOT MACHINE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlotMachine4" unique_id=650814037]
+position = Vector2(1, 14)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_rfjv2")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine4" unique_id=305280195]
+vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
+
+[node name="Control" type="Marker2D" parent="SlotMachine4" unique_id=582462362]
 position = Vector2(1, -20)
