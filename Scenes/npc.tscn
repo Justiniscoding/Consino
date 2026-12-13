@@ -86,6 +86,22 @@ region = Rect2(336, 64, 16, 32)
 atlas = ExtResource("2_xxsvc")
 region = Rect2(496, 64, 16, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_61wjb"]
+atlas = ExtResource("2_xxsvc")
+region = Rect2(64, 64, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e4c4"]
+atlas = ExtResource("2_xxsvc")
+region = Rect2(224, 64, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mr5be"]
+atlas = ExtResource("2_xxsvc")
+region = Rect2(384, 64, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq1fa"]
+atlas = ExtResource("2_xxsvc")
+region = Rect2(544, 64, 16, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_njxey"]
 atlas = ExtResource("2_xxsvc")
 region = Rect2(16, 32, 16, 32)
@@ -207,16 +223,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_a6nw3")
+"texture": SubResource("AtlasTexture_61wjb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b4syp")
+"texture": SubResource("AtlasTexture_7e4c4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f10bm")
+"texture": SubResource("AtlasTexture_mr5be")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jcef7")
+"texture": SubResource("AtlasTexture_hq1fa")
 }],
 "loop": 1,
 "name": &"WALKRIGHT2",
@@ -268,8 +284,9 @@ time_horizon_agents = 2.0
 shape = SubResource("CircleShape2D_g6unj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1506424823]
+position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_4042a")
-animation = &"WALKDOWN1"
+animation = &"WALKRIGHT2"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="body_exited"]

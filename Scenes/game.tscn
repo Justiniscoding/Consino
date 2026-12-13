@@ -100,6 +100,9 @@ tags = {
 "encoder": "Lavf60.12.101"
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_gab54"]
+radius = 100.49876
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1phco"]
 radius = 28.000008
 height = 114.00001
@@ -417,6 +420,16 @@ position = Vector2(311, 319)
 
 [node name="NPC7" parent="." unique_id=1772669694 instance=ExtResource("7_1l0tm")]
 position = Vector2(211, 303)
+
+[node name="Security1" parent="." unique_id=1172454041 instance=ExtResource("7_1l0tm")]
+position = Vector2(299, 263)
+npcNUM = 2
+is_security = true
+
+[node name="Detection" type="Area2D" parent="Security1" unique_id=1417514050]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Security1/Detection" unique_id=451466372]
+shape = SubResource("CircleShape2D_gab54")
 
 [node name="BlackJack" parent="." unique_id=378326152 instance=ExtResource("5_wowpa")]
 position = Vector2(95, 110)

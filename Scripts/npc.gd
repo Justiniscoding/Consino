@@ -10,6 +10,7 @@ var turnSpeed := 4.0
 var sentences = [["Contact gambling anonymous if you are having issues"], ["Hi there", "im an npc"], ["Can I get some money"], ["AHHH!!! You look shady, get away from me... I'm hitting it big tonight!"]]
 
 @export var npcNUM = randi_range(1,2)
+@export var is_security := false
 
 
 @onready var navAgent = $NavigationAgent2D
@@ -73,16 +74,30 @@ func _physics_process(_delta: float) -> void:
 	var desired = global_position.direction_to(nextPoint) * speed
 	velocity = velocity.lerp(desired, turnSpeed * _delta)
 	navAgent.velocity = velocity  
-	if velocity.y > 0:
-		$AnimatedSprite2D.play("WALKDOWN" + str(npcNUM))
-	elif velocity.y < 0:
-		$AnimatedSprite2D.play("WALKUP" + str(npcNUM))
-	elif velocity.x < 0:
-		$AnimatedSprite2D.play("WALKLEFT" + str(npcNUM))
-	elif velocity.y < 0:
-		$AnimatedSprite2D.play("WALKRIGHT" + str(npcNUM))
+	# if velocity.y > 0:
+	# 	$AnimatedSprite2D.play("WALKDOWN" + str(npcNUM))
+	# elif velocity.y < 0:
+	# 	$AnimatedSprite2D.play("WALKUP" + str(npcNUM))
+	# elif velocity.x < 0:
+	# 	$AnimatedSprite2D.play("WALKLEFT" + str(npcNUM))
+	# elif velocity.y < 0:
+	# 	$AnimatedSprite2D.play("WALKRIGHT" + str(npcNUM))
+	# else:
+	# 	$AnimatedSprite2D.play("WALKDOWN"+ str(npcNUM))
+	# 	$AnimatedSprite2D.stop()
+	# 	$AnimatedSprite2D.frame = 0
+	if abs(velocity.x) > abs(velocity.y):
+		if velocity.x > 0.1:
+			$AnimatedSprite2D.play("WALKRIGHT" + str(npcNUM))
+		elif velocity.x < -0.1:
+			$AnimatedSprite2D.play("WALKLEFT" + str(npcNUM))
 	else:
-		$AnimatedSprite2D.play("WALKDOWN"+ str(npcNUM))
+		if velocity.y > 0.1:
+			$AnimatedSprite2D.play("WALKDOWN" + str(npcNUM))
+		elif velocity.y < -0.1:
+			$AnimatedSprite2D.play("WALKUP" + str(npcNUM))
+	
+	if velocity.is_zero_approx():
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.frame = 0
 
