@@ -7,7 +7,7 @@ var maxWaitTime = 10
 var velocity = Vector2.ZERO
 var turnSpeed := 4.0
 
-var sentences = [["Contact gambling anonymous if you are having issues"], ["Hi there", "im an npc"], ["Can I get some money"], ["AHHH!!! You look shady, get away from me... I'm hitting it big tonight!"]]
+var sentences = [["Contact gambling anonymous if you are having issues"], ["Hi there", "im an npc"], ["Can I get some money"], ["AHHH!!! You look shady, get away from me"], ["I'm hitting it big tonight!"]]
 
 @export var npcNUM = randi_range(1,2)
 @export var is_security := false
@@ -26,7 +26,7 @@ func _ready() -> void:
 	goToNextMarker()
 	
 func interaction() -> void:
-	DialogManager.load_dialog(sentences[randi_range(0,sentences.size())], load("res://icon.svg"))
+	DialogManager.load_dialog(sentences.pick_random(), load("res://icon.svg"))
 	playing_dialog = true
 
 func exited_interaction() -> void:
