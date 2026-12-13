@@ -215,7 +215,7 @@ sprite_frames = SubResource("SpriteFrames_xs5hf")
 centered = false
 
 [node name="Player" parent="." unique_id=988398546 instance=ExtResource("1_ebmjs")]
-position = Vector2(180, 77)
+position = Vector2(479, 496)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=492009001]
 limit_left = 0

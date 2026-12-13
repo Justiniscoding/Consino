@@ -10,8 +10,10 @@ var turnSpeed := 4.0
 var sentences1 = [["Contact gambling anonymous if you are having issues"], ["What are you looking at"]]
 var sentences2 = [["AHHH You look shady, get away from me"], ["Im hitting it big tonight"],["Can I get some money"],["GO AWAY, I'm on a winning streak", "Unless you have money for me..."]]
 var sentences3 = [["Ohh hey, how are you?"]]
-var cheating_timer = 0
+var npc = preload("res://Scenes/npc.tscn")
+
 var lost_player = 0
+var cheating_timer = 0
 
 @export var npcNUM = -1
 @export var is_security := false
@@ -100,7 +102,8 @@ func _physics_process(_delta: float) -> void:
 		navAgent.velocity = Vector2.ZERO
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.frame = 0
-		return
+		if not is_security:
+			return
 
 	var nextPoint = navAgent.get_next_path_position()
 	var desired = global_position.direction_to(nextPoint) * speed
@@ -128,7 +131,8 @@ func _physics_process(_delta: float) -> void:
 	if is_security:
 		if $Chasing.has_overlapping_bodies():
 			for body in $Chasing.get_overlapping_bodies():
-				if body.name == "Player" and (is_chasing or Global.heat != 0):
+				var random = randf()
+				if body.name == "Player" and (is_chasing or (random < (Global.heat / 300.0) or Global.heat == 11)):
 					navAgent.target_position = body.position
 					saw_player = true
 					isWaiting = false
@@ -136,7 +140,7 @@ func _physics_process(_delta: float) -> void:
 
 		var did_cheat = false
 
-		if $Detection.has_overlapping_bodies() and Global.heat != 11:
+		if $Detection.has_overlapping_bodies():
 			for body in $Detection.get_overlapping_bodies():
 				if body.name == "Player" and Global.cheating:
 					cheating_timer += _delta
@@ -150,6 +154,15 @@ func _physics_process(_delta: float) -> void:
 						else:
 							Global.increase_heat(randi_range(1, 3))
 						Global.close_game.emit()
+
+						var new_gaurd = npc.instantiate()
+
+						new_gaurd.is_security = true
+						new_gaurd.npcNUM = 1
+						new_gaurd.position = Vector2(480, 165)
+
+						get_parent().add_child(new_gaurd)
+
 						navAgent.target_position = body.position
 						is_chasing = true
 

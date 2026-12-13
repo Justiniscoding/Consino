@@ -409,7 +409,7 @@ animations = [{
 radius = 80.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h1ryf"]
-radius = 146.16771
+radius = 190.1289
 
 [node name="NPC" type="Area2D" unique_id=957300546]
 script = ExtResource("1_xxsvc")
