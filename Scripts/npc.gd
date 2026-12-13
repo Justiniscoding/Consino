@@ -138,11 +138,11 @@ func _physics_process(_delta: float) -> void:
 					isWaiting = false
 					is_chasing = true
 					
-					if position - body.position < Vector2(1, 1):
-						$Lose.play()
-						get_tree().quit()
-				
-				
+					if (position - body.position).length() < 30.0:
+						body.set_physics_process(false)
+						DialogManager.load_dialog(["WHAT ARE YOU DOING, GET OUT OF HERE"], load("res://Art/Char cLose up security.png"))
+						await DialogManager.dialog_finished
+						get_tree().reload_current_scene()
 
 		var did_cheat = false
 
