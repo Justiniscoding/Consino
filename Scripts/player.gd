@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const speed = 200
+const speed = 75
 const acceleration = 0.2
 const decelleration = 0.3
 
@@ -17,5 +17,19 @@ func _physics_process(_delta: float) -> void:
 		velocity = lerp(velocity, movement_vector, acceleration)
 	else:
 		velocity = lerp(velocity, Vector2.ZERO, decelleration)
+	
+	if abs(movement_vector.x) > abs(movement_vector.y):
+		if movement_vector.x > 0.1:
+			$AnimatedSprite2D.play("right")
+		elif movement_vector.x < -0.1:
+			$AnimatedSprite2D.play("left")
+	else:
+		if movement_vector.y > 0.1:
+			$AnimatedSprite2D.play("down")
+		elif movement_vector.y < -0.1:
+			$AnimatedSprite2D.play("up")
+	
+	if movement_vector.is_zero_approx():
+		$AnimatedSprite2D.stop()
 
 	move_and_slide()

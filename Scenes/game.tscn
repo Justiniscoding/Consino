@@ -21,9 +21,6 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedIn
 outlines = Array[PackedVector2Array]([PackedVector2Array(140, 148, 109, 159, 73, 156, 41, 160, -48, 156, -48, -24, 336, -18, 330, 156, 268, 156, 252, 158, 226, 164, 205, 158)])
 agent_radius = 5.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4042a"]
-size = Vector2(34, 34)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_xs5hf"]
 radius = 21.023796
 
@@ -43,6 +40,25 @@ script = ExtResource("1_v158k")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1700464343]
 texture = ExtResource("2_1phco")
 centered = false
+vframes = 4
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=902455483]
+texture = ExtResource("2_1phco")
+centered = false
+vframes = 4
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=104424891]
+texture = ExtResource("2_1phco")
+centered = false
+vframes = 4
+frame = 2
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=662638025]
+texture = ExtResource("2_1phco")
+centered = false
+vframes = 4
+frame = 3
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1124689391]
 layer = 12
@@ -92,14 +108,9 @@ navigation_polygon = SubResource("NavigationPolygon_4042a")
 [node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D" unique_id=2022009373]
 position = Vector2(95, 110)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=2082193272]
-shape = SubResource("RectangleShape2D_4042a")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1776541612]
-position = Vector2(144, -56)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D/StaticBody2D" unique_id=711544444]
-shape = SubResource("RectangleShape2D_4042a")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1610002244]
+build_mode = 1
+polygon = PackedVector2Array(-62, -42, -63, -42, -63, 327, 241, 327, 241, 343, 290, 343, 291, 343, 291, 435, 479, 435, 479, 344, 529, 344, 529, 327, 833, 327, 833, 30, 678, 30, 678, -42, 610, -42, 610, -40, 588, -40, 588, -42, 513, -42, 513, 44, 470, 44, 470, 46, 448, 46, 448, 44, 428, 44, 428, 47, 425, 47, 425, 48, 415, 48, 415, 47, 412, 47, 412, 44, 358, 44, 358, 47, 355, 47, 355, 48, 345, 48, 345, 47, 342, 47, 342, 44, 322, 44, 322, 46, 300, 46, 300, 44, 257, 44, 257, -42, 181, -42, 181, -40, 153, -40, 153, -41, 153, -43, 33, -42, 33, -40, 11, -40, 11, -42)
 
 [node name="Waypoints" type="Node2D" parent="." unique_id=1313823226]
 
