@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://pajxdpp345i1" path="res://Scenes/dialog.tscn" id="1_3dryh"]
 [ext_resource type="PackedScene" uid="uid://b06ajiiaxrkr4" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://b4u374e004rv2" path="res://Scripts/game.gd" id="1_v158k"]
+[ext_resource type="Texture2D" uid="uid://dhbmyhu8s87pj" path="res://Art/Casino.png" id="2_1phco"]
 [ext_resource type="Texture2D" uid="uid://dkqqdyans6gj6" path="res://Art/UI With Text Box.png" id="2_ldgsr"]
 [ext_resource type="Texture2D" uid="uid://bb100jjblssc5" path="res://icon.svg" id="3_3dryh"]
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_o5yvi"]
@@ -38,6 +39,10 @@ tags = {
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 script = ExtResource("1_v158k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1700464343]
+texture = ExtResource("2_1phco")
+centered = false
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1124689391]
 layer = 12
