@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 						deal(2)
 						var randNum = randf()
 						if randNum < 0.5:
-							Engine.time_scale = 0.1
+							Engine.time_scale = 0.3
 							await cheat(true)
 						return
 					else:
@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 						deal(3)
 						var randNum = randf()
 						if randNum < 0.5:
-							Engine.time_scale = 0.1
+							Engine.time_scale = 0.3
 							await cheat(true)
 						return
 					else:
@@ -370,7 +370,8 @@ func _on_stand_pressed() -> void:
 	
 func cheat(gameSlow: bool) -> void:
 	$AudioStreamPlayer2D2.play()
-	$AudioStreamPlayer2D.stream_paused = true
+	#$AudioStreamPlayer2D.stream_paused = true
+	$AudioStreamPlayer2D.pitch_scale = 1
 	setGlow(1.0)
 	var meterDone = false
 	$Node2D.visible = true
@@ -378,11 +379,11 @@ func cheat(gameSlow: bool) -> void:
 	$Cheat.release_focus()
 	var tween = get_tree().create_tween()
 	if !gameSlow:
-		tween.tween_property($Node2D/ColorRect, "position:x", 182, 0.5)#og 131
-		tween.tween_property($Node2D/ColorRect, "position:x", 131, 0.5)#og 131
+		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 108, 0.8)#og 131
+		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 206, 0.8)#og 131
 	else:
-		tween.tween_property($Node2D/ColorRect, "position:x", 182, 0.2)#og 131
-		tween.tween_property($Node2D/ColorRect, "position:x", 131, 0.2)#og 131
+		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 108, 0.27)#og 131
+		tween.tween_property($Node2D/Area2D2/AnimatedSprite2D2, "position:x", 206, 0.27)#og 131
 
 	tween.set_loops()
 	tween.set_ease(Tween.EASE_IN_OUT)
@@ -390,15 +391,19 @@ func cheat(gameSlow: bool) -> void:
 	await $Button.pressed
 	tween.stop()
 	cheatMeterTimes += 1
-	if $Node2D/ColorRect.position.x >= 155 and $Node2D/ColorRect.position.x <= 159:
+	if $Node2D/Area2D2/AnimatedSprite2D2.position.x >= 154 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 160:
 		cheatMeterTotal += 2
-	elif ($Node2D/ColorRect.position.x >= 148 and $Node2D/ColorRect.position.x <= 154) or ($Node2D/ColorRect.position.x >= 160 and $Node2D/ColorRect.position.x <= 166):
+	elif ($Node2D/Area2D2/AnimatedSprite2D2.position.x >= 137 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 153) or ($Node2D/Area2D2/AnimatedSprite2D2.position.x >= 161 and $Node2D/Area2D2/AnimatedSprite2D2.position.x <= 177):
 		cheatMeterTotal += 1
 	else:
 		cheatMeterTotal += 0
+	await get_tree().create_timer(0.25).timeout
 	Engine.time_scale = 1
 	$Node2D.visible = false
-	$AudioStreamPlayer2D.stream_paused = false
+	#$AudioStreamPlayer2D.stream_paused = false
+	$AudioStreamPlayer2D.pitch_scale = 1.5
+
+	$AudioStreamPlayer2D2.stop()
 
 	setGlow(0.345)
 
