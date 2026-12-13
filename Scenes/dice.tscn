@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cf2y372qbg0mu"]
+
+[ext_resource type="Script" uid="uid://cyia1oeraobg8" path="res://Scripts/dice.gd" id="1_7cx2c"]
+[ext_resource type="Texture2D" uid="uid://c6vg1i57tt67o" path="res://Art/diefaces.png" id="1_oq2hn"]
+
+[node name="Dice" type="Node2D" unique_id=1042613212]
+script = ExtResource("1_7cx2c")
+
+[node name="Face1" type="Sprite2D" parent="." unique_id=1991242598]
+visible = false
+texture = ExtResource("1_oq2hn")
+hframes = 2
+vframes = 6
+
+[node name="Face2" type="Sprite2D" parent="." unique_id=1989996901]
+visible = false
+texture = ExtResource("1_oq2hn")
+hframes = 2
+vframes = 6
+frame = 2
+
+[node name="Face3" type="Sprite2D" parent="." unique_id=1922439352]
+visible = false
+texture = ExtResource("1_oq2hn")
+hframes = 2
+vframes = 6
+frame = 4
+
+[node name="Face4" type="Sprite2D" parent="." unique_id=1395491148]
+visible = false
+texture = ExtResource("1_oq2hn")
+hframes = 2
+vframes = 6
+frame = 6
+
+[node name="Face5" type="Sprite2D" parent="." unique_id=1963084175]
+visible = false
+texture = ExtResource("1_oq2hn")
+hframes = 2
+vframes = 6
+frame = 8
+
+[node name="Face6" type="Sprite2D" parent="." unique_id=875387725]
+texture = ExtResource("1_oq2hn")
+hframes = 2
+vframes = 6
+frame = 10
