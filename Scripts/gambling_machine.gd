@@ -53,8 +53,11 @@ func exited() -> void:
 	machine_tween.tween_property(ui_node.get_node("ColorRect"), "color:a", 0.0, 0.5)
 
 	Global.quick_tween(scene, "position:y", 320.0, 0.2).finished.connect(func (): 
-		if "BlackJack" in scene.name:
-			scene.queue_free()
-			Global.playingMainMusic = true)
+		# if "BlackJack" in scene.name:
+		# 	scene.queue_free()
+		# 	Global.playingMainMusic = true)
+		scene.queue_free()
+		Engine.time_scale = 1.0
+		Global.playingMainMusic = true)
 
 	machine_tween.play()

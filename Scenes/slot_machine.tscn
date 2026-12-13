@@ -151,9 +151,11 @@ type = 7
 stream = ExtResource("6_33385")
 autoplay = true
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=1698629769]
+[node name="Stop" type="TextureButton" parent="." unique_id=1698629769]
+visible = false
 offset_left = 96.0
 offset_top = 117.0
 offset_right = 128.0
 offset_bottom = 133.0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("7_pyjcy")

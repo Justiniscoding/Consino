@@ -9,6 +9,8 @@ var rand_time = 0.5 - randf()
 
 var shake_tween: Tween
 
+var cheating = false
+
 func setGlow(amount: float) -> void:
 	var current = $CanvasLayer/ColorRect.material.get_shader_parameter("intensity")
 	var tween = create_tween()
@@ -17,14 +19,26 @@ func setGlow(amount: float) -> void:
 		current, amount, 0.4)
 
 func _ready() -> void:
+	Global.playingMainMusic = false
 	$Pull.connect("pressed", pull)
 
 	$Cheat.was_pressed.connect(func ():
-		if is_spinning:
-			setGlow(0.5)
-			# $AudioStreamPlayer2D.pitch_scale = 0.75
-			Global.quick_tween($AudioStreamPlayer2D, "pitch_scale", 0.5, 0.5)
-			Engine.time_scale = 0.5)
+		setGlow(0.2)
+		$Cheat.hide()
+		cheating = true
+		Global.quick_tween($AudioStreamPlayer2D, "pitch_scale", 0.5, 0.5)
+		Engine.time_scale = 0.5)
+	
+	$Stop.pressed.connect(func ():
+		get_node("Slots/Slot" + str(slot_index)).get_child(0).stop()
+		setGlow(0.3 + 0.15 * slot_index)
+		slot_index += 1
+		if slot_index == 4:
+			calculate_win()
+			slot_index = 1
+			$Stop.hide()
+			is_spinning = false
+			setGlow(0.2))
 
 func calculate_win() -> void:
 	var icons = []
@@ -73,7 +87,7 @@ func pull() -> void:
 		Global.change_money(-10)
 
 		for i in range($Slots.get_child_count()):
-			$Slots.get_child(i).get_child(0).start(200 + 150 * i)
+			$Slots.get_child(i).get_child(0).start(200 + 75 * i)
 
 		is_spinning = true
 
@@ -84,13 +98,17 @@ func _process(delta: float) -> void:
 	if is_spinning:
 		spin_time += delta
 
+		if cheating:
+			$Stop.show()
+			$Stop.position.x = 96 + 49 * (slot_index - 1)
+
 		for i in range(3):
-			if spin_time > 1.5 + i * 0.5 + rand_time:
+			if spin_time > 1.5 + i * 0.5 + rand_time and not cheating:
 				get_node("Slots/Slot" + str(i + 1)).get_child(0).stop()
 
 				if i == 2:
 					calculate_win()
 					rand_time = 0.5 - randf()
 					is_spinning = false
-					slot_index = 0
+					slot_index = 1
 					spin_time = 0
