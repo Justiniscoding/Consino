@@ -13,7 +13,8 @@ func _ready() -> void:
 			$UI/AnimatedSprite2D.play()
 			await $UI/AnimatedSprite2D.animation_finished
 			$UI/AnimatedSprite2D.play("loop"))
-		
+	DialogManager.load_dialog(["Ahh a new casino to plunder.", 
+	"Looks like I need to go to the different games", "and make some money." , "Hehe, and maybe I will cheat along the way.", "I should use WASD to navigate", "E to interact with everything", "like people and games", "and SPACE to cheat in blackjack.", "Ive got all the tools for the job", "lets just not get caught by security.", "If that does happen, my heat level will go up", "and if it hits eleven Ive gotta be on my toes.", "Lets do this"], load("res://Art/cose up marcellus.png"))
 	await get_tree().create_timer(2.0).timeout
 	# Global.increase_heat(11)
 
@@ -29,3 +30,12 @@ func _process(_delta: float) -> void:
 			$AudioStreamPlayer2D.stream_paused = true
 	elif !Global.playingMainMusic:
 		$AudioStreamPlayer2D.stream_paused = true
+	
+	if Global.money >= 10000:
+		await DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))
+		await DialogManager.dialog_finished
+		queue_free()
+	elif Global.money <= 0:
+		DialogManager.load_dialog(["Ohh what am I doing", "I am cheating and I still lose to this casino", "I should pack my bags and get a job."], load("res://Art/cose up marcellus.png"))
+		await DialogManager.dialog_finished
+		queue_free()
