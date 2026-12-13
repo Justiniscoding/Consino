@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dkqqdyans6gj6" path="res://Art/UI With Text Box.png" id="2_ldgsr"]
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_o5yvi"]
 [ext_resource type="PackedScene" uid="uid://i271xi6dyswx" path="res://Scenes/gambling_machine.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://cox7osun7kfym" path="res://Scenes/slot_machine.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://bqb5sfag2u8sj" path="res://Scenes/npc.tscn" id="7_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://ramudv84eysk" path="res://Scenes/higher_or_lower.tscn" id="8_v158k"]
 [ext_resource type="Texture2D" uid="uid://ydou66lqabyj" path="res://Art/Casino Owner For MFG JAM.png" id="9_h4fw4"]
@@ -14,10 +15,12 @@
 [ext_resource type="PackedScene" uid="uid://2dcyfbjwj4nh" path="res://Scenes/black_jack.tscn" id="13_rfjv2"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4042a"]
-vertices = PackedVector2Array(217, 76, 261, 76, 325.17188, 151, 267.6875, 151, 117, 132, 117, 88, 139.52344, 142.86719, 251.13281, 153.07031, 206.07031, 153.10938, 330.8203, -13.0703125, 261, 32, -43, -18.921875, 217, 32, 40.773438, 154.99219, -43, 151.21875, 73, 88, 73, 132, 72.89844, 150.96875, 108.34375, 153.92969, 226.14063, 158.82813)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(6, 4, 3, 7, 8), PackedInt32Array(9, 2, 1, 10), PackedInt32Array(11, 9, 10, 12), PackedInt32Array(13, 14, 11, 15, 16, 17), PackedInt32Array(11, 12, 0, 5, 15), PackedInt32Array(18, 17, 16, 4, 6), PackedInt32Array(8, 7, 19)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(140, 148, 109, 159, 73, 156, 41, 160, -48, 156, -48, -24, 336, -18, 330, 156, 268, 156, 252, 158, 226, 164, 205, 158)])
-agent_radius = 5.0
+vertices = PackedVector2Array(109, 421.25, 47, 421.03906, 47, 384.5, 109, 384.5, 153, 84, 47, 84, 47, 83, 153, 83, 779, 416.5, 913, 421, 608, 421, 663, 416.5, 856, 403, 780, 403, 779, 355.5, 780, 353, 608, 438.6797, 606, 434, 606, 368, 559.1719, 437.6875, 545, 434, 913, 352.5, 856, 353, 807, 352.5, 806, 228.5, 806, 289.5, 663, 355.5, 644, 277, 644, 211, 758, 153.89844, 337.89063, 145, 337.95313, 149.5, 230, 149.5, 230, 145, 337.17188, 83, 337.1797, 84, 230, 84, 229, 83, 229, 111, 623, 169, 623, 83, 758, 83, 913, 154.89844, 913, 228.5, 602, 211, 602, 175, 575.8125, 169, 574.7578, 172.14844, 504, 175, 504, 265, 458, 265, 458, 175, 414, 368, 378, 277, 378, 265, 545, 368, 583, 265, 583, 277, 913, 289.5, 913, 291.5, 807, 291.5, 414, 434, 558.15625, 529, 401, 529, 401, 438.29688, 353, 434, 350.04688, 437.27344, 349.03906, 422.04688, 353, 368, 185, 421.5, 185, 416.5, 299, 416.5, 299, 355.5, 317, 277, 183, 355.5, 183, 373, 156, 373, 156, 323.5, 47, 323.5, 47, 322.5, 156, 322.5, 156, 261.5, 47, 261.5, 47, 210.5, 154, 210.5, 154, 149.5, 47, 149.5, 47, 145, 154, 145, 154, 111, 230, 210.5, 346, 168.89844, 360, 175, 346, 210.5, 360, 211, 317, 211)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 9, 8, 13), PackedInt32Array(13, 8, 14, 15), PackedInt32Array(10, 16, 17, 18), PackedInt32Array(17, 16, 19, 20), PackedInt32Array(21, 9, 12, 22), PackedInt32Array(23, 21, 22, 15), PackedInt32Array(24, 25, 26, 27, 28, 29), PackedInt32Array(26, 11, 10, 18, 27), PackedInt32Array(30, 31, 32, 33), PackedInt32Array(34, 35, 36, 37), PackedInt32Array(38, 37, 36, 33), PackedInt32Array(39, 40, 41, 29, 28), PackedInt32Array(42, 43, 24, 29), PackedInt32Array(39, 28, 44, 45), PackedInt32Array(46, 39, 45, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 50, 55), PackedInt32Array(49, 56, 57, 55), PackedInt32Array(25, 58, 59, 60), PackedInt32Array(55, 20, 61, 52), PackedInt32Array(20, 19, 62, 63, 64, 61), PackedInt32Array(65, 61, 64, 66), PackedInt32Array(65, 66, 67, 68), PackedInt32Array(69, 70, 71, 67), PackedInt32Array(68, 67, 71, 72, 73), PackedInt32Array(74, 75, 76, 77), PackedInt32Array(77, 78, 79, 80), PackedInt32Array(81, 82, 83, 84), PackedInt32Array(85, 86, 87, 88), PackedInt32Array(88, 89, 38, 33, 32), PackedInt32Array(85, 88, 32, 90), PackedInt32Array(84, 85, 90, 81), PackedInt32Array(60, 23, 15), PackedInt32Array(47, 45, 48, 91), PackedInt32Array(91, 48, 51), PackedInt32Array(91, 51, 92), PackedInt32Array(93, 91, 92, 94), PackedInt32Array(93, 94, 95, 90), PackedInt32Array(81, 90, 95, 73, 80), PackedInt32Array(74, 77, 80, 73, 72), PackedInt32Array(68, 73, 53, 52), PackedInt32Array(55, 50, 49), PackedInt32Array(18, 55, 57, 27), PackedInt32Array(26, 25, 60, 15), PackedInt32Array(26, 15, 14)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(32, 68, 32, 436, 335, 437, 336, 452, 386, 453, 386, 544, 573, 544, 574, 453, 623, 454, 623, 436, 928, 436, 928, 140, 773, 139, 773, 68, 608, 68, 608, 154, 565, 154, 564, 157, 353, 154, 352, 68)])
+parsed_geometry_type = 1
+source_geometry_group_name = &""
+agent_radius = 15.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5hf"]
 size = Vector2(86, 31)
@@ -47,6 +50,10 @@ radius = 21.023796
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1phco"]
 radius = 28.000008
 height = 114.00001
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rfjv2"]
+radius = 28.000008
+height = 100.0
 
 [node name="Game" type="Node2D" unique_id=1379867042]
 script = ExtResource("1_v158k")
@@ -102,6 +109,7 @@ horizontal_alignment = 2
 position = Vector2(180, 77)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=492009001]
+zoom = Vector2(0.5, 0.5)
 limit_left = 0
 limit_top = 0
 limit_right = 960
@@ -119,16 +127,20 @@ offset_right = 1154.0
 offset_bottom = 692.0
 color = Color(0, 0, 0, 0.627451)
 
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2046510436]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1610002244]
+position = Vector2(95, 103)
+build_mode = 1
+polygon = PackedVector2Array(-62, -42, -63, -42, -63, 327, 241, 327, 241, 343, 290, 343, 291, 343, 291, 435, 479, 435, 479, 344, 529, 344, 529, 327, 833, 327, 833, 30, 678, 30, 678, -42, 610, -42, 610, -40, 588, -40, 588, -42, 513, -42, 513, 44, 470, 44, 470, 46, 448, 46, 448, 44, 428, 44, 428, 47, 425, 47, 425, 48, 415, 48, 415, 47, 412, 47, 412, 44, 358, 44, 358, 47, 355, 47, 355, 48, 345, 48, 345, 47, 342, 47, 342, 44, 322, 44, 322, 46, 300, 46, 300, 44, 257, 44, 257, -42, 181, -42, 181, -40, 153, -40, 153, -41, 153, -43, 33, -42, 33, -40, 11, -40, 11, -42)
+
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=336231994]
+visible = false
 position = Vector2(0, -5)
 navigation_polygon = SubResource("NavigationPolygon_4042a")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D" unique_id=2022009373]
 position = Vector2(95, 110)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1610002244]
-build_mode = 1
-polygon = PackedVector2Array(-62, -42, -63, -42, -63, 327, 241, 327, 241, 343, 290, 343, 291, 343, 291, 435, 479, 435, 479, 344, 529, 344, 529, 327, 833, 327, 833, 30, 678, 30, 678, -42, 610, -42, 610, -40, 588, -40, 588, -42, 513, -42, 513, 44, 470, 44, 470, 46, 448, 46, 448, 44, 428, 44, 428, 47, 425, 47, 425, 48, 415, 48, 415, 47, 412, 47, 412, 44, 358, 44, 358, 47, 355, 47, 355, 48, 345, 48, 345, 47, 342, 47, 342, 44, 322, 44, 322, 46, 300, 46, 300, 44, 257, 44, 257, -42, 181, -42, 181, -40, 153, -40, 153, -41, 153, -43, 33, -42, 33, -40, 11, -40, 11, -42)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D" unique_id=1000948037]
 position = Vector2(1, 4.5)
@@ -217,16 +229,16 @@ shape = SubResource("RectangleShape2D_gblus")
 [node name="Waypoints" type="Node2D" parent="." unique_id=1313823226]
 
 [node name="Marker2D" type="Marker2D" parent="Waypoints" unique_id=1129382239 groups=["npc_markers"]]
-position = Vector2(95, 80)
+position = Vector2(167, 112)
 
 [node name="Marker2D2" type="Marker2D" parent="Waypoints" unique_id=2061477796 groups=["npc_markers"]]
-position = Vector2(239, 23)
+position = Vector2(311, 399)
 
 [node name="Marker2D3" type="Marker2D" parent="Waypoints" unique_id=2065902860 groups=["npc_markers"]]
-position = Vector2(237, 88)
+position = Vector2(93, 224)
 
 [node name="Marker2D4" type="Marker2D" parent="Waypoints" unique_id=1720081283 groups=["npc_markers"]]
-position = Vector2(194, 126)
+position = Vector2(482, 182)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1454924916]
 stream = SubResource("AudioStreamWAV_rfjv2")
@@ -234,6 +246,7 @@ pitch_scale = 1.1
 autoplay = true
 
 [node name="NPC" parent="." unique_id=957300546 instance=ExtResource("7_1l0tm")]
+position = Vector2(232, 256)
 
 [node name="Sprite2D" type="Sprite2D" parent="NPC" unique_id=706682003]
 position = Vector2(-1.1920929e-07, 2.3841858e-07)
@@ -243,55 +256,6 @@ hframes = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=1725841079]
 shape = SubResource("CircleShape2D_xs5hf")
-
-[node name="Control" type="Control" parent="NPC" unique_id=826778730]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -1.0
-offset_top = -36.0
-offset_right = -1.0
-offset_bottom = -36.0
-metadata/_edit_use_anchors_ = true
-
-[node name="NPC2" parent="." unique_id=723051041 instance=ExtResource("7_1l0tm")]
-
-[node name="Sprite2D" type="Sprite2D" parent="NPC2" unique_id=2093847720]
-position = Vector2(-1.1920929e-07, 2.3841858e-07)
-scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("9_h4fw4")
-hframes = 10
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC2" unique_id=1187579781]
-shape = SubResource("CircleShape2D_xs5hf")
-
-[node name="Control" type="Control" parent="NPC2" unique_id=1512551022]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -1.0
-offset_top = -36.0
-offset_right = -1.0
-offset_bottom = -36.0
-metadata/_edit_use_anchors_ = true
-
-[node name="NPC3" parent="." unique_id=1265272976 instance=ExtResource("7_1l0tm")]
-
-[node name="Sprite2D" type="Sprite2D" parent="NPC3" unique_id=178518566]
-position = Vector2(-1.1920929e-07, 2.3841858e-07)
-scale = Vector2(0.78125, 0.78125)
-texture = ExtResource("9_h4fw4")
-hframes = 10
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC3" unique_id=893160181]
-shape = SubResource("CircleShape2D_xs5hf")
-
-[node name="Control" type="Control" parent="NPC3" unique_id=693010338]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -1.0
-offset_top = -36.0
-offset_right = -1.0
-offset_bottom = -36.0
-metadata/_edit_use_anchors_ = true
 
 [node name="BlackJack" parent="." unique_id=378326152 instance=ExtResource("5_wowpa")]
 position = Vector2(95, 110)
@@ -442,3 +406,19 @@ vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
 
 [node name="Control" type="Marker2D" parent="Poker3" unique_id=1765924762]
 position = Vector2(1, -4)
+
+[node name="SlotMachine1" parent="." unique_id=70116873 instance=ExtResource("5_wowpa")]
+position = Vector2(408, 234)
+machine_scene = ExtResource("6_i6g32")
+text = "E FOR SLOT MACHINE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlotMachine1" unique_id=1492243514]
+position = Vector2(1, 6)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_rfjv2")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="SlotMachine1" unique_id=893395420]
+vertices = PackedVector2Array(-18, -19, 18, -19, 18, 18, -18, 18)
+
+[node name="Control" type="Marker2D" parent="SlotMachine1" unique_id=1108780449]
+position = Vector2(1, -20)
