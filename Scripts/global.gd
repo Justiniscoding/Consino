@@ -7,6 +7,7 @@ var can_interact = true
 
 var money = 500
 var possibleMarkers
+var playingMainMusic = true
 
 func _ready() -> void:
 	possibleMarkers = get_tree().get_nodes_in_group("npc_markers")

@@ -14,7 +14,14 @@ var numToSubtract
 var cardToAdd
 var counter = 0
 
+var cheatMeterTotal = 0
+var cheatMeterTimes = 0
+
+var cheatOn = false
+
 var machine
+var discard: Array
+var count = 0
 
 var hitPressed = false
 var standPressed = false
@@ -38,6 +45,15 @@ var currentTurn = 1
 
 var deck: Array
 
+@onready var glow = $CanvasLayer/ColorRect
+
+func setGlow(amount: float) -> void:
+	var current = glow.material.get_shader_parameter("intensity")
+	var tween = create_tween()
+	tween.tween_method(
+		func(v): glow.material.set_shader_parameter("intensity", v),
+		current, amount, 0.4)
+
 func initDeck() -> void:
 	for i in 13:
 		for j in 4:
@@ -60,9 +76,19 @@ func _ready() -> void:
 	initDeck()
 	set_physics_process(false)
 	$Bet.bet.connect(on_bet)
+	
+func updateDeckStatus() -> void:
+	if count < 1:
+		$Label3.text = "DECKS COLD, STAY ALIVE"
+	elif count > 1:		
+		$Label3.text = "DECKS HOT, GO BIG"
+	else:
+		$Label3.text = "DECKS NEUTRAL, ITS ON YOU"
 
 func _physics_process(delta: float) -> void:
 	if !gameIsOver:
+		if cheatOn:
+			updateDeckStatus()
 		if currentTurn != 2:
 			var playerTurnNum
 			var stand = false
@@ -72,23 +98,31 @@ func _physics_process(delta: float) -> void:
 					var playerHandValue = getValueOfHand(player1Hand)
 					if playerHandValue <= 17:
 						deal(1)
+						var randNum = randf()
+						if randNum < 0.5:
+							Engine.time_scale = 0.3
+							await cheat(true)
 						return
 					else:
 						player1Score = getValueOfHand(player1Hand)
 						stand = true
 						currentTurn += 1
-			if currentTurn == 3:
+			elif currentTurn == 3:
 				stand = false
 				while not stand:
 					var playerHandValue = getValueOfHand(player2Hand)
 					if playerHandValue <= 17:
 						deal(2)
+						var randNum = randf()
+						if randNum < 0.5:
+							Engine.time_scale = 0.1
+							await cheat(true)
 						return
 					else:
-						player2Score = getValueOfHand(player1Hand)
+						player2Score = getValueOfHand(player2Hand)
 						stand = true
 						currentTurn += 1
-			if currentTurn == 4:
+			elif currentTurn == 4:
 				if player3Hand[0].face_down:
 					player3Hand[0].flip()
 				stand = false
@@ -96,6 +130,10 @@ func _physics_process(delta: float) -> void:
 					var playerHandValue = getValueOfHand(player3Hand)
 					if playerHandValue <= 17:
 						deal(3)
+						var randNum = randf()
+						if randNum < 0.5:
+							Engine.time_scale = 0.1
+							await cheat(true)
 						return
 					else:
 						player3Score = getValueOfHand(player3Hand)
@@ -227,6 +265,7 @@ func deal(playerNum) -> void:
 		
 	
 func gameOver() -> void:
+	$Node2D.visible = false
 	set_physics_process(false)
 	$Label.show()
 	if getValueOfHand(yourHand) > 21:
@@ -243,6 +282,8 @@ func gameOver() -> void:
 	else:
 		$Label.text = "YOU LOSE"	
 	await get_tree().create_timer(2).timeout
+	if cheatOn:	
+		$Label.text = ""
 	reset_game()
 
 func on_bet(amount) -> void:
@@ -257,17 +298,54 @@ func on_bet(amount) -> void:
 		set_physics_process(true)
 	
 func return_home() -> void:
+	var reShuffle = false
+	if deck.size() <= 13:
+		reShuffle = true
 	for card in cards:
-		if not card.position.is_equal_approx(Vector2(122, 76)):
-			card.move_to(Vector2(122, 76), 0)
+		if not card.position.is_equal_approx(Vector2(122, 76)) and not card.position.is_equal_approx(Vector2(405, 74)):
+			card.move_to(Vector2(405, 74), 0)
 
 			if not card.face_down:
 				card.flip()
 
-			deck.push_back(card)
+			if reShuffle:
+				deck.push_back(card)
+				card.move_to(Vector2(122, 76), 0)
+			else:
+				discard.push_back(card)
+			
+	if reShuffle:
+		count = 0
+		for card in discard:
+			if not card.position.is_equal_approx(Vector2(122, 76)):
+				card.move_to(Vector2(122, 76), 0)
+
+				if not card.face_down:
+					card.flip()
+				
+				deck.push_back(card)
+				deck = []
+				initDeck()
+	
+
+			
+	
 
 func reset_game() -> void:
 	$Bet.get_node("Bet Menu/LineEdit").text = ""
+	if cheatOn:
+		await cheat(false)
+		if cheatMeterTotal/cheatMeterTimes >= 1:
+			count += getCountOfCardsOnTable()
+		else:
+			count += getCountOfCardsOnTable() + ((randf() - 0.5) * 2)
+
+	print(count)
+	$AnimatedSprite2D3.show()
+	$AnimatedSprite2D4.show()
+	$Bet.show()
+	$Label.show()
+	$Label.text = ""
 	$Label.hide()
 	$Bet.show()
 	yourHand = []
@@ -279,7 +357,7 @@ func reset_game() -> void:
 	numOf11s = 0
 	hitPressed = false
 	standPressed = false
-
+	
 	return_home()
 
 
@@ -289,3 +367,72 @@ func _on_hit_pressed() -> void:
 
 func _on_stand_pressed() -> void:
 	standPressed = true # Replace with function body.
+	
+func cheat(gameSlow: bool) -> void:
+	$AudioStreamPlayer2D2.play()
+	$AudioStreamPlayer2D.stream_paused = true
+	setGlow(1.0)
+	var meterDone = false
+	$Node2D.visible = true
+	$Hit.release_focus()
+	$Cheat.release_focus()
+	var tween = get_tree().create_tween()
+	if !gameSlow:
+		tween.tween_property($Node2D/ColorRect, "position:x", 182, 0.5)#og 131
+		tween.tween_property($Node2D/ColorRect, "position:x", 131, 0.5)#og 131
+	else:
+		tween.tween_property($Node2D/ColorRect, "position:x", 182, 0.2)#og 131
+		tween.tween_property($Node2D/ColorRect, "position:x", 131, 0.2)#og 131
+
+	tween.set_loops()
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.play()
+	await $Button.pressed
+	tween.stop()
+	cheatMeterTimes += 1
+	if $Node2D/ColorRect.position.x >= 155 and $Node2D/ColorRect.position.x <= 159:
+		cheatMeterTotal += 2
+	elif ($Node2D/ColorRect.position.x >= 148 and $Node2D/ColorRect.position.x <= 154) or ($Node2D/ColorRect.position.x >= 160 and $Node2D/ColorRect.position.x <= 166):
+		cheatMeterTotal += 1
+	else:
+		cheatMeterTotal += 0
+	Engine.time_scale = 1
+	$Node2D.visible = false
+	$AudioStreamPlayer2D.stream_paused = false
+
+	setGlow(0.345)
+
+
+func countValue(card) -> int:
+	if card <= 6 and card > 1:
+		return 1
+	elif card >= 10 or card == 1:
+		return -1
+	else:
+		return 0
+
+func getCountOfCardsOnTable() -> int:
+	var countOfTable = 0
+	for card in player1Hand:
+		countOfTable += countValue(card.card_number)
+		#print("cardNum: ", card.card_number)
+		#print("countValue: ", countValue(card.card_number))
+	for card in player2Hand:
+		countOfTable += countValue(card.card_number)
+	for card in player3Hand:
+		countOfTable += countValue(card.card_number)
+	for card in yourHand:
+		countOfTable += countValue(card.card_number)
+		
+	return countOfTable
+	
+
+
+func _on_cheat_pressed() -> void:
+	setGlow(0.345)
+	cheatOn = true
+	Global.playingMainMusic = false
+	$AudioStreamPlayer2D.play()
+	await get_tree().create_timer(0.5).timeout
+	$Cheat.hide()
+	$AnimatedSprite2D5.hide()
