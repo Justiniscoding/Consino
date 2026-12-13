@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
 					if playerHandValue <= 17:
 						deal(1)
 						var randNum = randf()
-						if cheatOn and randNum < 0.5:
+						if cheatOn and randNum < 0.15:
 							Engine.time_scale = 0.3
 							await cheat(true)
 						return
@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 					if playerHandValue <= 17:
 						deal(2)
 						var randNum = randf()
-						if cheatOn and randNum < 0.5:
+						if cheatOn and randNum < 0.15:
 							Engine.time_scale = 0.3
 							await cheat(true)
 						return
@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 					if playerHandValue <= 17:
 						deal(3)
 						var randNum = randf()
-						if cheatOn and randNum < 0.5:
+						if cheatOn and randNum < 0.15:
 							Engine.time_scale = 0.3
 							await cheat(true)
 						return
