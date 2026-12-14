@@ -19,6 +19,8 @@ var heat = 0
 
 var chasers = 0
 
+var current_bet = 0
+
 signal new_heat(amount: int)
 
 func reset() -> void:

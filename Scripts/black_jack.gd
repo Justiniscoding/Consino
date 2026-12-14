@@ -310,6 +310,7 @@ func gameOver() -> void:
 		Global.change_money(int(bet))
 	else:
 		$Label.text = "YOU LOSE"	
+	Global.current_bet = 0
 	await get_tree().create_timer(2).timeout
 	if cheatOn:	
 		$Label.text = ""
@@ -321,6 +322,7 @@ func on_bet(amount) -> void:
 	else:
 		bet = str(amount) # stringifying because your code is bad will
 		$Bet.hide()
+		Global.current_bet = amount
 		Global.change_money(-1 * int(bet))
 		set_physics_process(false)
 		await initialDeal()

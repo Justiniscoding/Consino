@@ -15,6 +15,8 @@ func _ready() -> void:
 	ui_node = get_tree().current_scene.get_node("Machine UI")
 
 	Global.close_game.connect(func():
+		Global.change_money(Global.current_bet)
+		Global.current_bet = 0
 		exited()
 		get_tree().current_scene.get_node("UI/Watch out").modulate.a = 1.0
 		get_tree().current_scene.get_node("UI/Watch out").show())
@@ -60,6 +62,7 @@ func exited() -> void:
 	# machine_tween.parallel().tween_property(scene, "position:y", 320.0, 0.4)
 	machine_tween.tween_property(ui_node.get_node("ColorRect"), "color:a", 0.0, 0.5)
 
+	Global.playing_game = false
 	Global.quick_tween(scene, "position:y", 320.0, 0.2).finished.connect(func (): 
 		# if "BlackJack" in scene.name:
 		# 	scene.queue_free()
@@ -67,7 +70,6 @@ func exited() -> void:
 		if scene:
 			scene.queue_free()
 			Engine.time_scale = 1.0
-			Global.playing_game = false
 			Global.playingMainMusic = true
 			if get_tree().current_scene.get_node("UI/Watch out").visible:
 				await get_tree().create_timer(1).timeout

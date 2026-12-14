@@ -358,6 +358,8 @@ func calculate_win() -> void:
 	
 	if player_hand_best:
 		Global.change_money(pot)
+
+	Global.current_bet = 0
 	
 	await get_tree().create_timer(2.0).timeout
 
@@ -600,6 +602,7 @@ func _ready() -> void:
 			max_bet += amount
 			$In2.text = "$" + str(max_bet)
 			increase_pot(max_bet - in_for[1])
+			Global.current_bet = max_bet
 			Global.change_money(in_for[1] - max_bet)
 			in_for[1] = max_bet
 			first_check = -1
@@ -614,6 +617,7 @@ func _ready() -> void:
 			Global.change_money(in_for[1] - max_bet)
 			increase_pot(max_bet - in_for[1])
 			in_for[1] = max_bet
+			Global.current_bet = max_bet
 			$In2.text = "$" + str(in_for[1])
 			first_check = -1
 			cpu_actions())
@@ -627,6 +631,7 @@ func _ready() -> void:
 	$Fold.was_pressed.connect(func ():
 		hide_buttons()
 		player_did_fold = true
+		Global.current_bet = 0
 		hands[1][0].toggle_grayscale()
 		hands[1][1].toggle_grayscale()
 		while not game_over:

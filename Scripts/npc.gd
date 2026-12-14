@@ -153,7 +153,7 @@ func _physics_process(_delta: float) -> void:
 
 					if (position - body.position - Vector2(0, 15.0)).length() < 25.0 and not Global.playing_game:
 						close_timer += _delta
-						if close_timer >= 0.5:
+						if close_timer >= 0.35:
 							body.set_physics_process(false)
 							if not DialogManager.showing_dialog:
 								DialogManager.load_dialog(["WHAT ARE YOU DOING, GET OUT OF HERE"], load("res://Art/Char cLose up security.png"))
@@ -181,7 +181,9 @@ func _physics_process(_delta: float) -> void:
 						else:
 							Global.increase_heat(randi_range(1, 3))
 						Global.close_game.emit()
+
 						close_timer = -2
+						cheating_timer = 0
 
 						var new_gaurd = npc.instantiate()
 
@@ -211,6 +213,5 @@ func _physics_process(_delta: float) -> void:
 			is_chasing = false
 			$Chase.hide()
 			close_timer = 0
-			print("reset to 0")
 	else:
 		lost_player = 0
