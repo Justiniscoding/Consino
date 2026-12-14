@@ -36,5 +36,4 @@ func _physics_process(_delta: float) -> void:
 	
 	$NavigationObstacle2D.avoidance_enabled = Global.chasers == 0
 
-
 	move_and_slide()

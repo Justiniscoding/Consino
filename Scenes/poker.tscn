@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c35u3cw7f405l"]
 
-[ext_resource type="Shader" uid="uid://4aek8kljorth" path="res://Scenes/card.gdshader" id="1_0g5d2"]
 [ext_resource type="Script" uid="uid://cejrae6lv2wwd" path="res://Scripts/poker.gd" id="1_3xkfc"]
 [ext_resource type="Texture2D" uid="uid://b3ln28834ymw7" path="res://Art/CARD TABLE.png" id="1_m0840"]
 [ext_resource type="FontFile" uid="uid://degd1lxlosbfg" path="res://Art/money font.png" id="3_qmpik"]
@@ -8,15 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://16f7d6acnpuy" path="res://Art/pokerhands.png" id="5_0g5d2"]
 [ext_resource type="AudioStream" uid="uid://mb4b6bo8sld" path="res://Music/PLAYING CARD PFFT.mp3" id="7_47eam"]
 [ext_resource type="AudioStream" uid="uid://cp2du53jfciax" path="res://Music/DECK SHUFFLE.mp3" id="8_ca1rx"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7c2xb"]
-shader = ExtResource("1_0g5d2")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_47eam"]
-shader = ExtResource("1_0g5d2")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ca1rx"]
-shader = ExtResource("1_0g5d2")
 
 [node name="Poker" type="Node2D" unique_id=41599333]
 script = ExtResource("1_3xkfc")
@@ -35,6 +25,7 @@ frame = 1
 
 [node name="Pot" type="Label" parent="." unique_id=1522341951]
 modulate = Color(1, 1, 1, 0.98039216)
+z_index = 4096
 offset_left = 239.0
 offset_top = 39.0
 offset_right = 304.0
@@ -110,8 +101,6 @@ frame = 9
 
 [node name="Hand1" type="Sprite2D" parent="." unique_id=1768239978]
 visible = false
-material = SubResource("ShaderMaterial_7c2xb")
-instance_shader_parameters/enabled = true
 position = Vector2(34, 152)
 rotation = 0.7853982
 scale = Vector2(1, 1e-05)
@@ -127,8 +116,6 @@ frame = 9
 
 [node name="Hand2" type="Sprite2D" parent="." unique_id=1210161770]
 visible = false
-material = SubResource("ShaderMaterial_47eam")
-instance_shader_parameters/enabled = true
 position = Vector2(166, 168)
 scale = Vector2(1, 1e-05)
 texture = ExtResource("5_0g5d2")
@@ -144,8 +131,6 @@ frame = 9
 
 [node name="Hand3" type="Sprite2D" parent="." unique_id=2105371251]
 visible = false
-material = SubResource("ShaderMaterial_ca1rx")
-instance_shader_parameters/enabled = true
 position = Vector2(290, 150)
 rotation = -0.7853982
 scale = Vector2(1, 1e-05)

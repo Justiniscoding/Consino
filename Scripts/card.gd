@@ -11,6 +11,8 @@ enum CardSuit {
 @export var suit := CardSuit.CLUBS
 @export var face_down := false
 
+var grayscale_material = preload("res://Grayscale.tres")
+
 const MOVE_SPEED = 250
 
 signal move_finished
@@ -41,7 +43,10 @@ func flip() -> void:
 func toggle_grayscale() -> void:
 	grayscale = not grayscale
 
-	$Face.set_instance_shader_parameter("enabled", grayscale)
+	if grayscale:
+		$Face.material = grayscale_material
+	else:
+		$Face.material = null
 
 func _ready() -> void:
 	$Face.frame = suit * 14 + card_number - 1

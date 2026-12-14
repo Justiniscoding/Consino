@@ -50,6 +50,8 @@ func interaction() -> void:
 func exited() -> void:
 	if not scene:
 		return
+	
+	Global.current_bet = 0
 
 	if machine_tween and machine_tween.is_running():
 		machine_tween.kill()
@@ -78,3 +80,7 @@ func exited() -> void:
 				get_tree().current_scene.get_node("UI/Watch out").modulate.a = 1.0)
 
 	machine_tween.play()
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		exited()

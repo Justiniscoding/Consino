@@ -8,6 +8,8 @@ var deck: Array[Node]
 var board: Array[Node]
 var hands: Array[Array]
 
+var grayscale_material = preload("res://Grayscale.tres")
+
 const card_hand_positions := [
 	Vector2(57, 123),
 	Vector2(160, 131),
@@ -318,7 +320,7 @@ func calculate_win() -> void:
 	for i in hands.size():
 		for card in hands[i]:
 			if card in overall_best_five:
-				get_node("Hand" + str(i + 1)).set_instance_shader_parameter("enabled", false)
+				get_node("Hand" + str(i + 1)).material = null
 			if card.face_down:
 				await get_tree().create_timer(0.15).timeout
 				card.flip()
@@ -418,7 +420,7 @@ func reset_game() -> void:
 
 		get_node("Hand" + str(i) + "Flipped").hide()
 		get_node("Hand" + str(i)).hide()
-		get_node("Hand" + str(i)).set_instance_shader_parameter("enabled",  true)
+		get_node("Hand" + str(i)).material = grayscale_material
 
 	await get_tree().create_timer(3.0).timeout
 
