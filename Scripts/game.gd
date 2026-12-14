@@ -21,8 +21,12 @@ func _ready() -> void:
 	await $CanvasLayer/Button.pressed
 	Engine.time_scale = 1.0
 	$CanvasLayer.queue_free()
-	DialogManager.load_dialog(["Ahh a new casino to plunder.", "Looks like I need to go to the different games", "and make some money." , "Hehe, and maybe I will cheat along the way.", "I should use WASD to navigate", "E to interact with everything", "like people and games", "and SPACE to cheat in blackjack.", "Ive got all the tools for the job", "lets just not get caught by security.", "If that does happen, my heat level will go up", "and if it hits eleven Ive gotta be on my toes.", "Lets do this"], load("res://Art/cose up marcellus.png"))
-	await DialogManager.dialog_finished
+
+	if not Global.shown_dialog:
+		DialogManager.load_dialog(["Ahh a new casino to plunder.", "Looks like I need to go to the different games", "and make some money." , "Hehe, and maybe I will cheat along the way.", "I should use WASD to navigate", "E to interact with everything", "like people and games", "and SPACE to cheat in blackjack.", "Ive got all the tools for the job", "lets just not get caught by security.", "If that does happen, my heat level will go up", "and if it hits eleven Ive gotta be on my toes.", "Lets do this"], load("res://Art/cose up marcellus.png"))
+		await DialogManager.dialog_finished
+		Global.shown_dialog = true
+
 	set_process(true)
 
 func _process(_delta: float) -> void:
@@ -44,7 +48,8 @@ func _process(_delta: float) -> void:
 	
 	if Global.money >= 10000:
 		$Win.play()
-		DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))
+		set_process(false)
+		DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket!", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))
 		await DialogManager.dialog_finished
 
 		get_tree().scene_changed.connect(Global.reset, CONNECT_ONE_SHOT)

@@ -83,7 +83,7 @@ func calculate_win() -> void:
 	Global.change_money(10 * multiplier)
 
 func pull() -> void:
-	if not is_spinning and visible:
+	if not is_spinning and visible and not $AnimatedSprite2D.is_playing():
 		$AnimatedSprite2D.play("pull_down")
 
 		await $AnimatedSprite2D.animation_finished

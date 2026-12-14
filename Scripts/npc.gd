@@ -7,8 +7,8 @@ var maxWaitTime = 10
 var velocity = Vector2.ZERO
 var turnSpeed := 4.0
 
-var sentences1 = [["Contact gambling anonymous if you are having issues"], ["What are you looking at"]]
-var sentences2 = [["AHHH You look shady, get away from me"], ["Im hitting it big tonight"],["Can I get some money"],["GO AWAY, Im on a winning streak", "Unless you have money for me..."]]
+var sentences1 = [["Contact gambling anonymous if you are having issues"], ["What are you looking at?"]]
+var sentences2 = [["AHHH You look shady, get away from me"], ["Im hitting it big tonight"],["Can I get some money?"],["GO AWAY, Im on a winning streak", "Unless you have money for me..."]]
 var sentences3 = [["Ohh hey, how are you?"]]
 var npc = preload("res://Scenes/npc.tscn")
 
@@ -134,7 +134,7 @@ func _physics_process(_delta: float) -> void:
 		if $Chasing.has_overlapping_bodies():
 			for body in $Chasing.get_overlapping_bodies():
 				var random = randf()
-				if body.name == "Player" and (is_chasing or (random < (Global.heat / 400.0) or Global.heat == 11 or Global.chasers > 0)):
+				if body.name == "Player" and (is_chasing or (random < (Global.heat / 700.0) or Global.heat == 11 or Global.chasers > 0)):
 					navAgent.target_position = body.position + Vector2(0, 15.0)
 					saw_player = true
 					isWaiting = false
@@ -143,8 +143,10 @@ func _physics_process(_delta: float) -> void:
 						is_chasing = true
 						$NavigationAgent2D.time_horizon_agents = 0.01
 						$Chase.show()
+						close_timer = -2
 						if Global.chasers == 0:
-							close_timer = -2
+							if Global.cheating:
+								Global.increase_heat(randi_range(1, 3))
 							if Global.playing_game:
 								Global.close_game.emit()
 						Global.chasers += 1
@@ -159,7 +161,9 @@ func _physics_process(_delta: float) -> void:
 								get_tree().scene_changed.connect(Global.reset, CONNECT_ONE_SHOT)
 								get_tree().reload_current_scene()
 					else:
-						close_timer = 0
+						if close_timer > 0:
+							close_timer = 0
+
 
 		var did_cheat = false
 
@@ -177,6 +181,7 @@ func _physics_process(_delta: float) -> void:
 						else:
 							Global.increase_heat(randi_range(1, 3))
 						Global.close_game.emit()
+						close_timer = -2
 
 						var new_gaurd = npc.instantiate()
 
@@ -206,5 +211,6 @@ func _physics_process(_delta: float) -> void:
 			is_chasing = false
 			$Chase.hide()
 			close_timer = 0
+			print("reset to 0")
 	else:
 		lost_player = 0

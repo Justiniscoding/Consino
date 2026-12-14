@@ -6,6 +6,8 @@ signal close_game
 
 var can_interact = true
 
+var shown_dialog = false
+
 var money = 500
 var possibleMarkers
 var playingMainMusic = true
@@ -32,7 +34,7 @@ func _ready() -> void:
 	possibleMarkers = get_tree().get_nodes_in_group("npc_markers")
 
 func increase_heat(amount) -> void:
-	heat += amount
+	heat = min(11, heat + amount)
 	emit_signal("new_heat", heat)
 
 func change_money(gain: int) -> void:

@@ -408,10 +408,10 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xxsvc"]
-radius = 80.0
+radius = 89.005615
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h1ryf"]
-radius = 101.04455
+radius = 55.00909
 
 [node name="NPC" type="Area2D" unique_id=957300546]
 script = ExtResource("1_xxsvc")
@@ -434,13 +434,13 @@ sprite_frames = SubResource("SpriteFrames_4042a")
 animation = &"WALKLEFT1"
 
 [node name="Chasing" type="Area2D" parent="." unique_id=2005423495]
-visible = false
+position = Vector2(0, -11)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chasing" unique_id=1484469449]
 shape = SubResource("CircleShape2D_xxsvc")
 
 [node name="Detection" type="Area2D" parent="." unique_id=13161615]
-visible = false
+position = Vector2(0, -11)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=47007891]
 shape = SubResource("CircleShape2D_h1ryf")

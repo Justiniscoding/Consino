@@ -12,12 +12,12 @@ dest_files=["res://.godot/imported/main font.png-1e1d3d19603ba19862f066b38c95591
 
 [params]
 
-character_ranges=PackedStringArray("97-122", "65-90", "32", "36-37", "40-41", "46", "44", "63", "47", "45", "61", "43")
+character_ranges=PackedStringArray("97-122", "65-90", "32", "36-37", "40-41", "46", "44", "63", "47", "45", "61", "43", "42", "33", "48-57", "36")
 kerning_pairs=PackedStringArray()
 columns=20
 rows=4
 image_margin=Rect2i(0, 0, 0, 0)
-character_margin=Rect2i(0, 0, 7, 0)
+character_margin=Rect2i(0, 0, 4, 0)
 ascent=0
 descent=0
 fallbacks=[]
