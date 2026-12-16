@@ -46,7 +46,7 @@ func _process(_delta: float) -> void:
 		$AudioStreamPlayer2D.stream_paused = true
 		$HeatSong.stream_paused = true
 	
-	if Global.money >= 10000:
+	if Global.money >= 100000:
 		$Win.play()
 		set_process(false)
 		DialogManager.load_dialog(["WOW, 10,000 bucks in my pocket!", "I think its time to go to the next casino."], load("res://Art/cose up marcellus.png"))

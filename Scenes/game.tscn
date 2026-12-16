@@ -117,7 +117,7 @@ size = Vector2(31, 92)
 size = Vector2(46, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gblus"]
-size = Vector2(68, 29)
+size = Vector2(68, 25.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1phco"]
 size = Vector2(75, 26)
@@ -807,7 +807,7 @@ position = Vector2(458, 130)
 shape = SubResource("RectangleShape2D_gblus")
 
 [node name="CollisionShape2D21" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=1810134392]
-position = Vector2(458, 90)
+position = Vector2(458, 88.25)
 shape = SubResource("RectangleShape2D_gblus")
 
 [node name="CollisionShape2D22" type="CollisionShape2D" parent="NavigationRegion2D/StaticBody2D2" unique_id=11715405]
